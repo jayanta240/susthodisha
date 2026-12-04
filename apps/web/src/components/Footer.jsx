@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Phone, Mail, MapPin, Facebook, Instagram, Linkedin, Twitter } from 'lucide-react';
+import { Phone, Mail, MapPin, Facebook, Instagram } from 'lucide-react';
 
 function Footer() {
   const currentYear = new Date().getFullYear();
@@ -8,8 +8,6 @@ function Footer() {
   const socialLinks = [
     { icon: Facebook, href: 'https://facebook.com', label: 'Facebook' }, // Add Links
     { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },// Add Links
-    { icon: Linkedin, href: 'https://linkedin.com', label: 'LinkedIn' },// Add Links
-    { icon: Twitter, href: 'https://twitter.com', label: 'Twitter' }// Add Links
   ];
 
   const quickLinks = [
