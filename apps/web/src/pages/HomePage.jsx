@@ -200,7 +200,7 @@ function HomePage({ onBookingClick }) {
                     size="lg"
                     variant="outline"
                     className="text-lg px-8 border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 active:scale-[0.98]"
-                    onClick={() => window.open('tel:+919876543210')}
+                    onClick={() => window.open('tel:+918274931260')}
                   >
                     Call now
                   </Button>
