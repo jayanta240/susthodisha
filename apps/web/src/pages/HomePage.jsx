@@ -514,7 +514,7 @@ function HomePage({ onBookingClick }) {
                 size="lg"
                 variant="secondary"
                 className="bg-white text-primary hover:bg-white/90 text-lg px-8 transition-all duration-200 active:scale-[0.98]"
-                onClick={() => window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('143, Diamond Harbour Rd, near SM Telecom, Sivaji Colony, Ward Number 125, Kolkata, West Bengal 700063'), '_blank', 'noopener,noreferrer')}
+                onClick={() => window.open('https://www.google.com/maps/place/Susthodisha/@22.4683804,88.3058902,17z/data=!3m1!4b1!4m6!3m5!1s0x3a027b6ff0b222af:0xd09d2dcbe44fba55!8m2!3d22.4683804!4d88.3084651!16s%2Fg%2F11s58mjmwp?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D', '_blank', 'noopener,noreferrer')}
               >
                 <MapPin className="w-5 h-5 mr-2" />
                 Get directions
