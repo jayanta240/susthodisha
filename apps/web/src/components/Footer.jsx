@@ -41,7 +41,11 @@ function Footer() {
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">+91 98765 43210</span> 
+                <a href="tel:+918274931260" className="text-muted-foreground hover:text-primary transition-colors">+91 82749 31260</a>
+              </div>
+              <div className="flex items-center gap-3">
+                <Phone className="w-5 h-5 text-primary flex-shrink-0" />
+                <a href="tel:+919831548260" className="text-muted-foreground hover:text-primary transition-colors">+91 98315 48260</a>
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary flex-shrink-0" />
