@@ -11,7 +11,7 @@ import TestimonialCard from '@/components/TestimonialCard.jsx';
 import { 
   Users, 
   Award, 
-  DollarSign, 
+  IndianRupee, 
   Activity,
   Stethoscope,
   Eye,
@@ -28,7 +28,7 @@ function HomePage({ onBookingClick }) {
   const stats = [
     { icon: Users, number: '10,000+', label: 'Happy patients' },
     { icon: Award, number: '15+', label: 'Expert doctors' },
-    { icon: DollarSign, number: '₹100', label: 'Starting from' },
+    { icon: IndianRupee, number: '₹100', label: 'Starting from' },
     { icon: Activity, number: '98%', label: 'Success rate' }
   ];
 
