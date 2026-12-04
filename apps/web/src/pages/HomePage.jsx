@@ -508,7 +508,7 @@ function HomePage({ onBookingClick }) {
                 Visit us today
               </h2>
               <p className="text-lg text-primary-foreground/90 max-w-2xl mx-auto mb-8">
-                143, Diamond Harbour Rd, near SM Telecom, Sivaji Colony, Ward Number 125, Kolkata, West Bengal 700063
+                143, Diamond Harbour Road, Sivaji Colony Kolkata - 700063. Near Porawasothatola Signal, Phulmoti Nibas Ground Floor.
               </p>
               <Button
                 size="lg"
