@@ -508,13 +508,13 @@ function HomePage({ onBookingClick }) {
                 Visit us today
               </h2>
               <p className="text-lg text-primary-foreground/90 max-w-2xl mx-auto mb-8">
-                123 Medical Plaza, Healthcare District, Mumbai 400001
+                143, Diamond Harbour Rd, near SM Telecom, Sivaji Colony, Ward Number 125, Kolkata, West Bengal 700063
               </p>
               <Button
                 size="lg"
                 variant="secondary"
                 className="bg-white text-primary hover:bg-white/90 text-lg px-8 transition-all duration-200 active:scale-[0.98]"
-                onClick={() => window.open('https://maps.google.com', '_blank')}
+                onClick={() => window.open('https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('143, Diamond Harbour Rd, near SM Telecom, Sivaji Colony, Ward Number 125, Kolkata, West Bengal 700063'), '_blank', 'noopener,noreferrer')}
               >
                 <MapPin className="w-5 h-5 mr-2" />
                 Get directions
