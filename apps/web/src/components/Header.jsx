@@ -49,7 +49,7 @@ function Header({ onBookingClick }) {
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center group">
             <img
-              src="https://horizons-cdn.hostinger.com/0a57897e-f91d-4ff1-a73a-57eed793eb72/fb1e585e7815b36457ac0e203e65bfe7.png"
+              src="/susthodisha-logo.png"
               alt="Suthodisha logo"
               className="h-12 w-auto group-hover:scale-105 transition-transform duration-300"
             />
@@ -90,7 +90,7 @@ function Header({ onBookingClick }) {
             <SheetContent side="right" className="w-[280px]">
               <div className="flex flex-col gap-6 mt-8">
                 <img
-                  src="https://horizons-cdn.hostinger.com/0a57897e-f91d-4ff1-a73a-57eed793eb72/fb1e585e7815b36457ac0e203e65bfe7.png"
+                  src="/susthodisha-logo.png"
                   alt="Suthodisha logo"
                   className="h-10 w-auto mb-4"
                 />
