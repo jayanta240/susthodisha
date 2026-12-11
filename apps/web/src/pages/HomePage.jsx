@@ -207,8 +207,8 @@ function HomePage({ onBookingClick }) {
             <HeroSlideshow />
           </div>
 
-          <div className="absolute inset-0 z-10 bg-slate-950/65 sm:bg-gradient-to-r sm:from-slate-950/85 sm:via-slate-950/60 sm:to-slate-950/15" />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-950/20 sm:from-slate-950/35 sm:to-slate-950/10" />
+          <div className="absolute inset-0 z-10 bg-slate-950/30 sm:bg-gradient-to-r sm:from-slate-950/60 sm:via-slate-950/35 sm:to-slate-950/5" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/20 via-transparent to-slate-950/5 sm:from-slate-950/20 sm:to-slate-950/5" />
 
           <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-16 md:py-20 lg:px-10">
             <motion.div
