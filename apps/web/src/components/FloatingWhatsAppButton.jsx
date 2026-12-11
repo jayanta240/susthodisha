@@ -4,12 +4,10 @@ import { motion } from 'framer-motion';
 import { MessageCircle } from 'lucide-react';
 
 function FloatingWhatsAppButton() {
-  const whatsappNumber = '9330108191';
-  const whatsappMessage = 'Hi, I would like to book an appointment at Eye Care Clinic';
+  const whatsappGroupLink = 'https://chat.whatsapp.com/CzN6OqYfasGIypazZCBq6c?s=cl&p=a&iam=2';
 
   const handleClick = () => {
-    const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(whatsappMessage)}`;
-    window.open(url, '_blank');
+    window.open(whatsappGroupLink, '_blank', 'noopener,noreferrer');
   };
 
   return (
