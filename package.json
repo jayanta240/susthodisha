@@ -13,5 +13,11 @@
 	},
 	"workspaces": [
 		"apps/*"
-	]
+	],
+	"overrides": {
+		"cross-spawn": "7.1.1",
+		"js-yaml": "4.3.3",
+		"flatted": "3.5.0",
+		"react-router": "7.18.7"
+	}
 }
