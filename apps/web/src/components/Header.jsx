@@ -59,10 +59,10 @@ function Header({ onBookingClick }) {
                 key={link.name}
                 href={link.path}
                 onClick={(e) => handleNavClick(e, link.path)}
-                className={`text-sm font-medium transition-all duration-200 hover:text-primary ${
+                className={`text-sm font-semibold text-slate-700 transition-all duration-200 hover:text-primary ${
                   location.pathname === link.path
                     ? 'text-primary font-semibold'
-                    : 'text-foreground'
+                     : 'text-slate-700'
                 }`}
               >
                 {link.name}
