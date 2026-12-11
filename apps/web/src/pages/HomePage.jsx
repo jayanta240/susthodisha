@@ -6,7 +6,6 @@ import { Button } from '@/components/ui/button';
 import StatCard from '@/components/StatCard.jsx';
 import ServiceCard from '@/components/ServiceCard.jsx';
 import OfferCard from '@/components/OfferCard.jsx';
-import DoctorCard from '@/components/DoctorCard.jsx';
 import TestimonialCard from '@/components/TestimonialCard.jsx';
 import { 
   Users, 
@@ -381,34 +380,56 @@ function HomePage({ onBookingClick }) {
           </div>
         </section>
 
-        <section className="py-16">
+        <section className="py-16 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6 }}
-              className="text-center mb-10"
+              className="text-center mb-10 md:mb-12"
             >
-              <h2 className="text-3xl md:text-4xl font-bold mb-3" style={{ letterSpacing: '-0.02em' }}>
-                Our specialists
+              <h2 className="text-2xl md:text-3xl font-bold uppercase tracking-[0.12em] text-primary mb-2">
+                Our Specialists
               </h2>
-              <p className="text-base text-muted-foreground max-w-2xl mx-auto">
+              <p className="text-sm md:text-base text-muted-foreground">
                 Experienced specialists providing care across multiple medical fields
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 justify-items-center">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10 md:gap-y-12">
               {doctors.map((doctor, index) => (
-                <DoctorCard
-                  key={index}
-                  image={doctor.image}
-                  name={doctor.name}
-                  specialty={doctor.specialty}
-                  delay={index * 0.1}
-                  onBookClick={onBookingClick}
-                />
+                <motion.div
+                  key={doctor.name}
+                  initial={{ opacity: 0, y: 18 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.45, delay: index * 0.06 }}
+                  className="flex flex-col items-center text-center px-3"
+                >
+                  <div className="flex items-center justify-center w-full h-36 sm:h-40 mb-4">
+                    <img
+                      src={doctor.image}
+                      alt={doctor.name}
+                      loading="lazy"
+                      className="max-h-full max-w-[220px] w-full object-contain"
+                    />
+                  </div>
+                  <h3 className="text-sm md:text-base font-semibold uppercase tracking-wide text-foreground">
+                    {doctor.name}
+                  </h3>
+                </motion.div>
               ))}
+            </div>
+
+            <div className="flex justify-center mt-10 md:mt-12">
+              <Button
+                onClick={onBookingClick}
+                variant="outline"
+                className="rounded-none border-primary text-primary hover:bg-primary hover:text-primary-foreground px-8 py-5 text-sm font-semibold"
+              >
+                Book appointment
+              </Button>
             </div>
           </div>
         </section>
