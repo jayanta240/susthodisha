@@ -51,7 +51,7 @@ function HeroSlideshow() {
           src={image.src}
           alt={image.alt}
           aria-hidden={index !== activeImage}
-          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
+          className={`absolute inset-0 h-full w-full object-cover object-[62%_center] transition-opacity duration-1000 ease-in-out sm:object-center ${
             index === activeImage ? 'opacity-100' : 'opacity-0'
           }`}
           loading={index === 0 ? 'eager' : 'lazy'}
@@ -202,26 +202,26 @@ function HomePage({ onBookingClick }) {
       </Helmet>
 
       <div className="min-h-screen">
-        <section className="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-slate-950">
+        <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-slate-950 sm:min-h-[calc(100svh-5rem)]">
           <div className="absolute inset-0 z-0">
             <HeroSlideshow />
           </div>
 
-          <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-slate-950/15" />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/35 via-transparent to-slate-950/10" />
+          <div className="absolute inset-0 z-10 bg-slate-950/65 sm:bg-gradient-to-r sm:from-slate-950/85 sm:via-slate-950/60 sm:to-slate-950/15" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/45 via-transparent to-slate-950/20 sm:from-slate-950/35 sm:to-slate-950/10" />
 
-          <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 md:py-20 lg:px-10">
+          <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-16 md:py-20 lg:px-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75 }}
-              className="max-w-3xl space-y-7 md:space-y-8"
+              className="max-w-2xl space-y-6 sm:space-y-7 md:space-y-8"
             >
-              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+              <h1 className="max-w-2xl text-3xl font-bold leading-[1.12] tracking-tight text-white min-[390px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
                 Your trusted partner for quality eye care
               </h1>
 
-              <div className="space-y-4 md:space-y-5">
+              <div className="space-y-3 sm:space-y-4 md:space-y-5">
                 {[
                   'Expert consultation from ₹100',
                   'Free cataract surgery program',
@@ -233,28 +233,28 @@ function HomePage({ onBookingClick }) {
                     initial={{ opacity: 0, x: -16 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ duration: 0.45, delay: 0.2 + index * 0.1 }}
-                    className="flex items-center gap-3"
+                    className="flex items-start gap-2.5 sm:items-center sm:gap-3"
                   >
-                    <CheckCircle className="h-6 w-6 flex-shrink-0 text-emerald-400 md:h-7 md:w-7" />
-                    <span className="text-base font-medium text-white sm:text-lg md:text-xl">
+                    <CheckCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-400 sm:mt-0 sm:h-6 sm:w-6 md:h-7 md:w-7" />
+                    <span className="text-sm font-medium leading-snug text-white min-[390px]:text-base sm:text-lg md:text-xl">
                       {item}
                     </span>
                   </motion.div>
                 ))}
               </div>
 
-              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-4">
+              <div className="flex w-full flex-col gap-3 pt-1 sm:w-auto sm:flex-row sm:gap-4 sm:pt-2">
                 <Button
                   onClick={onBookingClick}
                   size="lg"
-                  className="bg-primary px-8 text-base text-primary-foreground shadow-lg transition-all duration-200 hover:bg-primary/90 active:scale-[0.98] sm:text-lg"
+                  className="w-full bg-primary px-6 text-base text-primary-foreground shadow-lg transition-all duration-200 hover:bg-primary/90 active:scale-[0.98] sm:w-auto sm:px-8 sm:text-lg"
                 >
                   Book appointment
                 </Button>
                 <Button
                   size="lg"
                   variant="outline"
-                  className="border-2 border-white bg-white/10 px-8 text-base text-white backdrop-blur-sm transition-all duration-200 hover:bg-white hover:text-primary active:scale-[0.98] sm:text-lg"
+                  className="w-full border-2 border-white bg-white/10 px-6 text-base text-white backdrop-blur-sm transition-all duration-200 hover:bg-white hover:text-primary active:scale-[0.98] sm:w-auto sm:px-8 sm:text-lg"
                   onClick={() => window.open('tel:+918274931260')}
                 >
                   Call now
