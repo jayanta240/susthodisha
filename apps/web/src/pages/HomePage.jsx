@@ -292,8 +292,8 @@ function HomePage({ onBookingClick }) {
                 transition={{ duration: 0.8 }}
               >
                 <img
-                  src="https://images.unsplash.com/photo-1659622056242-464f9e970009"
-                  alt="Modern eye care clinic interior with advanced equipment"
+                  src="/clinic-reception.jpg"
+                  alt="Susthodisha eye clinic reception area"
                   className="w-full h-[500px] object-cover rounded-3xl shadow-2xl"
                 />
               </motion.div>
