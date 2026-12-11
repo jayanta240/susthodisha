@@ -44,7 +44,7 @@ function HeroSlideshow() {
   }, []);
 
   return (
-    <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[600px]">
+    <div className="absolute inset-0 h-full w-full overflow-hidden">
       {heroImages.map((image, index) => (
         <img
           key={image.src}
@@ -263,14 +263,6 @@ function HomePage({ onBookingClick }) {
             </motion.div>
           </div>
 
-          <div className="pointer-events-none absolute bottom-5 right-6 z-20 flex items-center gap-2 sm:bottom-7 sm:right-9">
-            {heroImages.map((image, index) => (
-              <span
-                key={image.src}
-                className={`h-1.5 rounded-full transition-all duration-500 ${index === 0 ? 'w-7 bg-white' : 'w-1.5 bg-white/60'}`}
-              />
-            ))}
-          </div>
         </section>
 
         <section className="py-20 bg-muted">
