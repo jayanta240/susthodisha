@@ -51,7 +51,7 @@ function Header({ onBookingClick }) {
             <img
               src="/susthodisha-logo.png"
               alt="Suthodisha logo"
-              className="h-12 w-auto group-hover:scale-105 transition-transform duration-300"
+              className="h-16 w-auto group-hover:scale-105 transition-transform duration-300"
             />
           </Link>
 
@@ -92,7 +92,7 @@ function Header({ onBookingClick }) {
                 <img
                   src="/susthodisha-logo.png"
                   alt="Suthodisha logo"
-                  className="h-10 w-auto mb-4"
+                  className="h-12 w-auto mb-4"
                 />
                 {navLinks.map((link) => (
                   <a
