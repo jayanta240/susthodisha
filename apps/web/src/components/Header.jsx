@@ -39,23 +39,21 @@ function Header({ onBookingClick }) {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? 'bg-background/95 backdrop-blur-md shadow-md'
-          : 'bg-transparent'
+      className={`fixed top-0 left-0 right-0 z-50 border-b border-slate-200/80 bg-white/95 backdrop-blur-xl transition-all duration-300 ${
+        isScrolled ? 'shadow-md' : 'shadow-sm'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex h-16 items-center justify-between sm:h-[4.5rem] lg:h-20">
           <Link to="/" className="flex items-center group">
             <img
               src="/susthodisha-logo.png"
               alt="Suthodisha logo"
-              className="h-16 w-auto group-hover:scale-105 transition-transform duration-300"
+              className="h-12 w-auto max-w-[150px] object-contain transition-transform duration-300 group-hover:scale-105 sm:h-14 lg:h-16"
             />
           </Link>
 
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden items-center gap-6 lg:gap-8 md:flex">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -83,7 +81,7 @@ function Header({ onBookingClick }) {
 
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
             <SheetTrigger asChild className="md:hidden">
-              <Button variant="ghost" size="icon">
+              <Button variant="ghost" size="icon" className="text-slate-800 hover:bg-slate-100 hover:text-primary">
                 <Menu className="w-6 h-6" />
               </Button>
             </SheetTrigger>
@@ -92,7 +90,7 @@ function Header({ onBookingClick }) {
                 <img
                   src="/susthodisha-logo.png"
                   alt="Suthodisha logo"
-                  className="h-12 w-auto mb-4"
+                  className="mb-4 h-12 w-auto object-contain"
                 />
                 {navLinks.map((link) => (
                   <a
