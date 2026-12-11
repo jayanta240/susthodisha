@@ -9,7 +9,7 @@ function DoctorCard({ image, name, specialty, delay = 0, onBookClick }) {
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.5, delay }}
-      className="bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex-shrink-0 w-80 group"
+      className="bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden flex-shrink-0 w-full group"
     >
       <div className="relative overflow-hidden">
         <img
@@ -21,12 +21,14 @@ function DoctorCard({ image, name, specialty, delay = 0, onBookClick }) {
       </div>
       <div className="p-6 space-y-4">
         <div>
-          <h3 className="text-xl font-semibold text-foreground">
+          <h3 className="text-xl font-semibold text-foreground min-h-[3.5rem]">
             {name}
           </h3>
-          <p className="text-primary font-medium mt-1">
-            {specialty}
-          </p>
+          {specialty && (
+            <p className="text-primary font-medium mt-1">
+              {specialty}
+            </p>
+          )}
         </div>
         <Button
           onClick={onBookClick}
