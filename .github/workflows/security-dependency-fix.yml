@@ -34,7 +34,7 @@ jobs:
           cache: npm
 
       - name: Regenerate lockfile with patched versions
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+        run: npm update --package-lock-only --ignore-scripts --no-audit --no-fund
 
       - name: Install from regenerated lockfile
         run: npm ci --no-audit --no-fund
@@ -57,6 +57,7 @@ jobs:
               path === `node_modules/${name}` || path.endsWith(`/node_modules/${name}`)
             );
             if (!entries.length) throw new Error(`Missing package in lockfile: ${name}`);
+            console.log(`Found ${name}: ${entries.map(([, pkg]) => pkg.version).join(', ')}`);
             const bad = entries.filter(([, pkg]) => pkg.version !== version);
             if (bad.length) {
               throw new Error(`${name} expected ${version}; found ${bad.map(([, p]) => p.version).join(', ')}`);
