@@ -1,5 +1,5 @@
 
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -23,6 +23,45 @@ import {
   Sparkles,
   MapPin
 } from 'lucide-react';
+
+const heroImages = [
+  { src: '/1.jpeg', alt: 'Susthodisha community health service reception' },
+  { src: '/2.jpeg', alt: 'Susthodisha community health outreach' },
+  { src: '/3.jpeg', alt: 'Susthodisha health camp serving children and families' },
+  { src: '/4.jpeg', alt: 'Susthodisha healthcare team' },
+  { src: '/5.jpeg', alt: 'Susthodisha community health centre' },
+  { src: '/6.jpeg', alt: 'Susthodisha community health consultation' }
+];
+
+function HeroSlideshow() {
+  const [activeImage, setActiveImage] = useState(0);
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setActiveImage((current) => (current + 1) % heroImages.length);
+    }, 2000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  return (
+    <div className="relative rounded-3xl overflow-hidden shadow-2xl h-[600px]">
+      {heroImages.map((image, index) => (
+        <img
+          key={image.src}
+          src={image.src}
+          alt={image.alt}
+          aria-hidden={index !== activeImage}
+          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
+            index === activeImage ? 'opacity-100' : 'opacity-0'
+          }`}
+          loading={index === 0 ? 'eager' : 'lazy'}
+        />
+      ))}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+    </div>
+  );
+}
 
 function HomePage({ onBookingClick }) {
   const stats = [
@@ -213,14 +252,7 @@ function HomePage({ onBookingClick }) {
                 transition={{ duration: 0.8, delay: 0.2 }}
                 className="relative"
               >
-                <div className="relative rounded-3xl overflow-hidden shadow-2xl">
-                  <img
-                    src="/Users/anshkumarshaw/Downloads/logosusthodisha.png"
-                    alt="Doctor consulting with patient at Eye Care Clinic"
-                    className="w-full h-[600px] object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                </div>
+                <HeroSlideshow />
               </motion.div>
             </div>
           </div>
