@@ -1,0 +1,93 @@
+name: Security dependency repair
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - package.json
+      - apps/web/package.json
+      - package-lock.json
+      - .github/workflows/security-dependency-fix.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: security-dependency-repair-main
+  cancel-in-progress: false
+
+jobs:
+  update-lock-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Regenerate lockfile with patched versions
+        run: npm update --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Verify patched dependency versions
+        run: |
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const lock = JSON.parse(fs.readFileSync('package-lock.json', 'utf8'));
+          const expected = {
+            'cross-spawn': '7.1.1',
+            'js-yaml': '4.3.3',
+            'flatted': '3.5.0',
+            'react-router': '7.18.7',
+            'react-router-dom': '7.18.7',
+            'vite': '7.3.8'
+          };
+          for (const [name, version] of Object.entries(expected)) {
+            const entries = Object.entries(lock.packages).filter(([path]) =>
+              path === `node_modules/${name}` || path.endsWith(`/node_modules/${name}`)
+            );
+            if (!entries.length) throw new Error(`Missing package in lockfile: ${name}`);
+            const found = entries.map(([, pkg]) => pkg.version);
+            console.log(`${name}: ${found.join(', ')}`);
+            const bad = found.filter(actual => actual !== version);
+            if (bad.length) throw new Error(`${name} expected ${version}; found ${bad.join(', ')}`);
+          }
+          NODE
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build production website
+        run: npm run build
+
+      - name: Report remaining audit findings
+        run: |
+          npm audit --json > npm-audit.json || true
+          node --input-type=module <<'NODE'
+          import fs from 'node:fs';
+          const report = JSON.parse(fs.readFileSync('npm-audit.json', 'utf8'));
+          console.log('Remaining npm audit summary:', report.metadata?.vulnerabilities ?? 'not provided');
+          for (const [name, item] of Object.entries(report.vulnerabilities ?? {})) {
+            console.log(`${item.severity}: ${name} (direct: ${item.isDirect})`);
+          }
+          NODE
+
+      - name: Commit regenerated lockfile to main
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add package-lock.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update patched dependency lockfile"
+            git push origin main
+          else
+            echo "Lockfile already up to date."
+          fi
