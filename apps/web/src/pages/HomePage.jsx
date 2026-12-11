@@ -103,19 +103,28 @@ function HomePage({ onBookingClick }) {
 
   const doctors = [
     {
-      image: 'https://images.unsplash.com/photo-1588966915713-6d43603478e5',
-      name: 'Dr. Priya Sharma',
-      specialty: 'Cataract specialist'
+      image: '/EYE ICON.png',
+      name: 'Eye Specialist / Retina / Surgeon'
     },
     {
-      image: 'https://images.unsplash.com/photo-1614579093335-b6ab37ddaace',
-      name: 'Dr. Rajesh Kumar',
-      specialty: 'Pediatric ophthalmologist'
+      image: '/MEDICINE ICON.png',
+      name: 'Medicine'
     },
     {
-      image: 'https://images.unsplash.com/photo-1644325799693-e9b359f828ca',
-      name: 'Dr. Anita Patel',
-      specialty: 'Retina surgeon'
+      image: '/DERMATOGY ICON.png',
+      name: 'Dermatologist'
+    },
+    {
+      image: '/ORTHOPAEDIC ICON.jpg.jpeg',
+      name: 'Orthopaedic'
+    },
+    {
+      image: '/GYNAECOLOGIST ICON.jfif.jpeg',
+      name: 'Gynaecologist'
+    },
+    {
+      image: '/CHILD ICON.png',
+      name: 'Child Specialist'
     }
   ];
 
@@ -382,14 +391,14 @@ function HomePage({ onBookingClick }) {
               className="text-center mb-16"
             >
               <h2 className="text-4xl md:text-5xl font-bold mb-4" style={{ letterSpacing: '-0.02em' }}>
-                Meet our doctors
+                Our specialists
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Experienced specialists dedicated to your vision health
+                Experienced specialists providing care across multiple medical fields
               </p>
             </motion.div>
 
-            <div className="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scrollbar-hide">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
               {doctors.map((doctor, index) => (
                 <DoctorCard
                   key={index}
