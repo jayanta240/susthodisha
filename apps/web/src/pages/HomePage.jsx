@@ -38,7 +38,7 @@ function HeroSlideshow() {
   useEffect(() => {
     const intervalId = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % heroImages.length);
-    }, 2000);
+    }, 4000);
 
     return () => window.clearInterval(intervalId);
   }, []);
@@ -51,7 +51,7 @@ function HeroSlideshow() {
           src={image.src}
           alt={image.alt}
           aria-hidden={index !== activeImage}
-          className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-700 ease-in-out ${
+          className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-1000 ease-in-out ${
             index === activeImage ? 'opacity-100' : 'opacity-0'
           }`}
           loading={index === 0 ? 'eager' : 'lazy'}
@@ -202,67 +202,74 @@ function HomePage({ onBookingClick }) {
       </Helmet>
 
       <div className="min-h-screen">
-        <section className="relative min-h-screen flex items-center pt-20 pb-16">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-transparent to-secondary/5" />
-          
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
-                className="space-y-8"
-              >
-                <h1 className="text-5xl md:text-6xl font-bold leading-tight" style={{ letterSpacing: '-0.02em' }}>
-                  Your trusted partner for quality eye care
-                </h1>
-                <div className="space-y-4">
-                  {[
-                    'Expert consultation from ₹100',
-                    'Free cataract surgery program',
-                    'Diagnostics at 40% discount',
-                    'Eyeglasses starting from ₹500'
-                  ].map((item, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
-                      className="flex items-center gap-3"
-                    >
-                      <CheckCircle className="w-6 h-6 text-secondary flex-shrink-0" />
-                      <span className="text-lg text-foreground">{item}</span>
-                    </motion.div>
-                  ))}
-                </div>
-                <div className="flex flex-col sm:flex-row gap-4 pt-4">
-                  <Button
-                    onClick={onBookingClick}
-                    size="lg"
-                    className="bg-primary hover:bg-primary/90 text-primary-foreground text-lg px-8 transition-all duration-200 active:scale-[0.98]"
-                  >
-                    Book appointment
-                  </Button>
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="text-lg px-8 border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 active:scale-[0.98]"
-                    onClick={() => window.open('tel:+918274931260')}
-                  >
-                    Call now
-                  </Button>
-                </div>
-              </motion.div>
+        <section className="relative isolate flex min-h-[calc(100svh-5rem)] items-center overflow-hidden bg-slate-950">
+          <div className="absolute inset-0 z-0">
+            <HeroSlideshow />
+          </div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-                className="relative"
-              >
-                <HeroSlideshow />
-              </motion.div>
-            </div>
+          <div className="absolute inset-0 z-10 bg-gradient-to-r from-slate-950/85 via-slate-950/60 to-slate-950/15" />
+          <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/35 via-transparent to-slate-950/10" />
+
+          <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-16 sm:px-8 md:py-20 lg:px-10">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75 }}
+              className="max-w-3xl space-y-7 md:space-y-8"
+            >
+              <h1 className="max-w-3xl text-4xl font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-6xl lg:text-7xl">
+                Your trusted partner for quality eye care
+              </h1>
+
+              <div className="space-y-4 md:space-y-5">
+                {[
+                  'Expert consultation from ₹100',
+                  'Free cataract surgery program',
+                  'Diagnostics at 40% discount',
+                  'Eyeglasses starting from ₹500'
+                ].map((item, index) => (
+                  <motion.div
+                    key={item}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.45, delay: 0.2 + index * 0.1 }}
+                    className="flex items-center gap-3"
+                  >
+                    <CheckCircle className="h-6 w-6 flex-shrink-0 text-emerald-400 md:h-7 md:w-7" />
+                    <span className="text-base font-medium text-white sm:text-lg md:text-xl">
+                      {item}
+                    </span>
+                  </motion.div>
+                ))}
+              </div>
+
+              <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:gap-4">
+                <Button
+                  onClick={onBookingClick}
+                  size="lg"
+                  className="bg-primary px-8 text-base text-primary-foreground shadow-lg transition-all duration-200 hover:bg-primary/90 active:scale-[0.98] sm:text-lg"
+                >
+                  Book appointment
+                </Button>
+                <Button
+                  size="lg"
+                  variant="outline"
+                  className="border-2 border-white bg-white/10 px-8 text-base text-white backdrop-blur-sm transition-all duration-200 hover:bg-white hover:text-primary active:scale-[0.98] sm:text-lg"
+                  onClick={() => window.open('tel:+918274931260')}
+                >
+                  Call now
+                </Button>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="pointer-events-none absolute bottom-5 right-6 z-20 flex items-center gap-2 sm:bottom-7 sm:right-9">
+            {heroImages.map((image, index) => (
+              <span
+                key={image.src}
+                className={`h-1.5 rounded-full transition-all duration-500 ${index === 0 ? 'w-7 bg-white' : 'w-1.5 bg-white/60'}`}
+              />
+            ))}
           </div>
         </section>
 
