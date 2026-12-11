@@ -25,7 +25,7 @@ function Footer() {
             <img
               src="/susthodisha-logo.png"
               alt="Suthodisha logo"
-              className="h-12 w-auto"
+              className="h-16 w-auto"
             />
             <p className="text-muted-foreground leading-relaxed">
               Providing quality eye care services with affordable pricing and expert doctors
