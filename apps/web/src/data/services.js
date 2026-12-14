@@ -1,8 +1,6 @@
 import {
   Activity,
   Ambulance,
-  Baby,
-  ClipboardCheck,
   Eye,
   HeartPulse,
   Home,
