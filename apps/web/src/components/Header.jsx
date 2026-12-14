@@ -1,6 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { Menu } from 'lucide-react';
@@ -9,6 +9,7 @@ function Header({ onBookingClick }) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isSheetOpen, setIsSheetOpen] = useState(false);
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,8 +33,11 @@ function Header({ onBookingClick }) {
       const element = document.querySelector(path);
       if (element) {
         element.scrollIntoView({ behavior: 'smooth' });
-        setIsSheetOpen(false);
+      } else {
+        navigate('/' + path);
+        window.setTimeout(() => document.querySelector(path)?.scrollIntoView({ behavior: 'smooth' }), 120);
       }
+      setIsSheetOpen(false);
     }
   };
 
