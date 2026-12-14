@@ -19,6 +19,7 @@ import {
   ScanFace,
   Bone,
   Baby,
+  HeartPulse,
   Microscope,
   Glasses,
   CheckCircle,
@@ -87,7 +88,7 @@ function HomePage({ onBookingClick }) {
     { icon: Stethoscope, name: 'Medicine' },
     { icon: ScanFace, name: 'Dermatologist' },
     { icon: Bone, name: 'Orthopaedic' },
-    { icon: Baby, name: 'Gynaecologist' },
+    { icon: HeartPulse, name: 'Gynaecologist' },
     { icon: Baby, name: 'Child Specialist' }
   ];
 
