@@ -50,7 +50,7 @@ function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <Mail className="w-5 h-5 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">info@eyecareclinic.com</span>
+                <a href="mailto:admin@sumangala.com" className="text-muted-foreground hover:text-primary transition-colors">admin@sumangala.com</a>
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
