@@ -60,7 +60,7 @@ function Header({ onBookingClick }) {
             />
           </Link>
 
-          <nav className="hidden items-center gap-6 lg:gap-8 md:flex">
+          <nav className="hidden items-center gap-4 xl:gap-6 xl:flex">
             {navLinks.map((link) => (
               <a
                 key={link.name}
@@ -77,7 +77,7 @@ function Header({ onBookingClick }) {
             ))}
           </nav>
 
-          <div className="hidden md:block">
+          <div className="hidden xl:block">
             <Button
               onClick={onBookingClick}
               className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-200 active:scale-[0.98]"
@@ -87,7 +87,7 @@ function Header({ onBookingClick }) {
           </div>
 
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
-            <SheetTrigger asChild className="md:hidden">
+            <SheetTrigger asChild className="xl:hidden">
               <Button variant="ghost" size="icon" className="text-slate-800 hover:bg-slate-100 hover:text-primary">
                 <Menu className="w-6 h-6" />
               </Button>
