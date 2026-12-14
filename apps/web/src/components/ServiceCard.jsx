@@ -1,9 +1,12 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
-function ServiceCard({ icon: Icon, title, description, delay = 0 }) {
+function ServiceCard({ icon: Icon, title, description, href, delay = 0 }) {
   return (
+    <Link to={href} className="block h-full focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 rounded-2xl">
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
@@ -23,8 +26,12 @@ function ServiceCard({ icon: Icon, title, description, delay = 0 }) {
         <p className="text-muted-foreground leading-relaxed">
           {description}
         </p>
+        <span className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">
+          Learn more <ArrowRight className="h-4 w-4" />
+        </span>
       </div>
     </motion.div>
+    </Link>
   );
 }
 
