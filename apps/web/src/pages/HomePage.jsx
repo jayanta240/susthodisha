@@ -354,11 +354,11 @@ function HomePage({ onBookingClick }) {
                   ))}
                 </div>
                 <Button
-                  onClick={onBookingClick}
+                  asChild
                   size="lg"
                   className="bg-primary hover:bg-primary/90 text-primary-foreground mt-8 transition-all duration-200 active:scale-[0.98]"
                 >
-                  Learn more
+                  <Link to="/about">Learn more</Link>
                 </Button>
               </motion.div>
             </div>
