@@ -307,63 +307,7 @@ function HomePage({ onBookingClick }) {
           </div>
         </section>
 
-        <section id="about" className="py-24 bg-muted">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <img
-                  src="/clinic-reception.jpg"
-                  alt="Susthodisha eye clinic reception area"
-                  className="w-full h-[500px] object-cover rounded-3xl shadow-2xl"
-                />
-              </motion.div>
 
-              <motion.div
-                initial={{ opacity: 0, x: 50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-                className="space-y-6"
-              >
-                <h2 className="text-4xl md:text-5xl font-bold" style={{ letterSpacing: '-0.02em' }}>
-                  Why choose us
-                </h2>
-                <p className="text-lg text-muted-foreground leading-relaxed">
-                  We're committed to providing accessible, high-quality eye care for everyone in our community
-                </p>
-                <div className="space-y-4 pt-4">
-                  {whyChooseUs.map((item, index) => (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, x: -20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      viewport={{ once: true }}
-                      transition={{ duration: 0.5, delay: index * 0.1 }}
-                      className="flex items-center gap-3"
-                    >
-                      <div className="w-8 h-8 rounded-full bg-secondary/20 flex items-center justify-center flex-shrink-0">
-                        <CheckCircle className="w-5 h-5 text-secondary" />
-                      </div>
-                      <span className="text-lg text-foreground">{item}</span>
-                    </motion.div>
-                  ))}
-                </div>
-                <Button
-                  asChild
-                  size="lg"
-                  className="bg-primary hover:bg-primary/90 text-primary-foreground mt-8 transition-all duration-200 active:scale-[0.98]"
-                >
-                  <Link to="/about">Learn more</Link>
-                </Button>
-              </motion.div>
-            </div>
-          </div>
-        </section>
 
         <section className="py-16 md:py-20 bg-white">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
