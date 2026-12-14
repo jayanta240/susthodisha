@@ -54,6 +54,34 @@ function AboutPage({ onBookingClick }) {
           </div>
         </section>
 
+
+        <section className="bg-slate-50 py-16 md:py-20">
+          <div className="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:px-8">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Our commitment</p>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
+                Why choose us
+              </h2>
+              <p className="mt-5 text-base leading-relaxed text-slate-600">
+                We're committed to providing accessible, high-quality eye care for everyone in our community.
+              </p>
+            </div>
+            <ul className="space-y-5">
+              {[
+                'Affordable pricing for everyone',
+                'Trusted by thousands of patients',
+                'Team of experienced doctors',
+                'Modern diagnostic equipment'
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3 text-slate-700">
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-emerald-500" />
+                  <span className="leading-relaxed">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         <section className="py-16 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div className="mx-auto max-w-3xl text-center">
