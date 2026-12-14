@@ -9,6 +9,9 @@ import HomePage from './pages/HomePage.jsx';
 import ServicesPage from './pages/ServicesPage.jsx';
 import ServiceDetailPage from './pages/ServiceDetailPage.jsx';
 import AboutPage from './pages/AboutPage.jsx';
+import CommunityOutreachPage from './pages/CommunityOutreachPage.jsx';
+import GalleryPage from './pages/GalleryPage.jsx';
+import BlogsPage from './pages/BlogsPage.jsx';
 import BookingModal from './components/BookingModal.jsx';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton.jsx';
 import ScrollToTopButton from './components/ScrollToTopButton.jsx';
@@ -35,6 +38,9 @@ function App() {
             <Route path="/services" element={<ServicesPage onBookingClick={handleOpenBookingModal} />} />
             <Route path="/services/:slug" element={<ServiceDetailPage onBookingClick={handleOpenBookingModal} />} />
             <Route path="/about" element={<AboutPage onBookingClick={handleOpenBookingModal} />} />
+            <Route path="/community-outreach" element={<CommunityOutreachPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/blogs" element={<BlogsPage />} />
           </Routes>
         </main>
         <Footer />
