@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { services } from '@/data/services.js';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
@@ -296,9 +297,10 @@ function HomePage({ onBookingClick }) {
                   delay={index * 0.06}
                 />
               ))}
-            </div>            <div className="flex justify-center mt-10">
-              <Button onClick={() => window.location.assign('/services')} variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
-                View all services
+            </div>
+            <div className="flex justify-center mt-10">
+              <Button asChild variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+                <Link to="/services">View all services</Link>
               </Button>
             </div>
 
