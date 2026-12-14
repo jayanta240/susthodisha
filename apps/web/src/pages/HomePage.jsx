@@ -16,6 +16,10 @@ import {
   Activity,
   Stethoscope,
   Eye,
+  ScanFace,
+  Bone,
+  Venus,
+  Baby,
   Microscope,
   Glasses,
   CheckCircle,
@@ -80,30 +84,12 @@ function HomePage({ onBookingClick }) {
   ];
 
   const doctors = [
-    {
-      image: '/EYE ICON.png',
-      name: 'Eye Specialist / Retina / Surgeon'
-    },
-    {
-      image: '/MEDICINE ICON.png',
-      name: 'Medicine'
-    },
-    {
-      image: '/DERMATOGY ICON.png',
-      name: 'Dermatologist'
-    },
-    {
-      image: '/ORTHOPAEDIC ICON.jpg.jpeg',
-      name: 'Orthopaedic'
-    },
-    {
-      image: '/GYNAECOLOGIST ICON.jfif.jpeg',
-      name: 'Gynaecologist'
-    },
-    {
-      image: '/CHILD ICON.png',
-      name: 'Child Specialist'
-    }
+    { icon: Eye, name: 'Eye Specialist / Retina / Surgeon' },
+    { icon: Stethoscope, name: 'Medicine' },
+    { icon: ScanFace, name: 'Dermatologist' },
+    { icon: Bone, name: 'Orthopaedic' },
+    { icon: Venus, name: 'Gynaecologist' },
+    { icon: Baby, name: 'Child Specialist' }
   ];
 
   const offers = [
@@ -336,12 +322,11 @@ function HomePage({ onBookingClick }) {
                   transition={{ duration: 0.45, delay: index * 0.06 }}
                   className="flex flex-col items-center text-center px-3"
                 >
-                  <div className="flex items-center justify-center w-full h-36 sm:h-40 mb-4">
-                    <img
-                      src={doctor.image}
-                      alt={doctor.name}
-                      loading="lazy"
-                      className="max-h-full max-w-[220px] w-full object-contain"
+                  <div className="mb-4 flex h-28 w-28 items-center justify-center rounded-full bg-primary/[0.07] ring-1 ring-primary/10 sm:h-32 sm:w-32">
+                    <doctor.icon
+                      aria-hidden="true"
+                      strokeWidth={1.7}
+                      className="h-14 w-14 text-primary sm:h-16 sm:w-16"
                     />
                   </div>
                   <h3 className="text-sm md:text-base font-semibold uppercase tracking-wide text-foreground">
