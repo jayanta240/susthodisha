@@ -18,7 +18,6 @@ import {
   Eye,
   ScanFace,
   Bone,
-  Venus,
   Baby,
   Microscope,
   Glasses,
@@ -88,7 +87,7 @@ function HomePage({ onBookingClick }) {
     { icon: Stethoscope, name: 'Medicine' },
     { icon: ScanFace, name: 'Dermatologist' },
     { icon: Bone, name: 'Orthopaedic' },
-    { icon: Venus, name: 'Gynaecologist' },
+    { icon: Baby, name: 'Gynaecologist' },
     { icon: Baby, name: 'Child Specialist' }
   ];
 
