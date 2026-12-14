@@ -1,5 +1,6 @@
 
 import React, { useEffect, useState } from 'react';
+import { services } from '@/data/services.js';
 import { Helmet } from 'react-helmet';
 import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
@@ -68,29 +69,6 @@ function HomePage({ onBookingClick }) {
     { icon: Award, number: '15+', label: 'Expert doctors' },
     { icon: IndianRupee, number: '₹100', label: 'Starting from' },
     { icon: Activity, number: '98%', label: 'Success rate' }
-  ];
-
-  const services = [
-    {
-      icon: Stethoscope,
-      title: 'General consultation',
-      description: 'Comprehensive eye health checkups with experienced ophthalmologists at affordable rates'
-    },
-    {
-      icon: Eye,
-      title: 'Complete eye care',
-      description: 'Advanced treatments for cataracts, glaucoma, and other eye conditions with modern equipment'
-    },
-    {
-      icon: Microscope,
-      title: 'Eye diagnostics',
-      description: 'State-of-the-art diagnostic services including retinal scans and visual field tests'
-    },
-    {
-      icon: Glasses,
-      title: 'Eyeglasses & lenses',
-      description: 'Wide range of prescription glasses and contact lenses at competitive prices'
-    }
   ];
 
   const whyChooseUs = [
@@ -303,21 +281,27 @@ function HomePage({ onBookingClick }) {
                 Our services
               </h2>
               <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-                Comprehensive eye care solutions tailored to your needs
+                Healthcare support and services for individuals and families
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((service, index) => (
                 <ServiceCard
                   key={index}
                   icon={service.icon}
                   title={service.title}
-                  description={service.description}
-                  delay={index * 0.1}
+                  description={service.summary}
+                  href={`/services/${service.slug}`}
+                  delay={index * 0.06}
                 />
               ))}
+            </div>            <div className="flex justify-center mt-10">
+              <Button onClick={() => window.location.assign('/services')} variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+                View all services
+              </Button>
             </div>
+
           </div>
         </section>
 
