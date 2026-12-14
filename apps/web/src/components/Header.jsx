@@ -24,6 +24,9 @@ function Header({ onBookingClick }) {
     { name: 'Home', path: '/' },
     { name: 'Services', path: '/services' },
     { name: 'About', path: '/about' },
+    { name: 'Community Outreach', path: '/community-outreach' },
+    { name: 'Gallery', path: '/gallery' },
+    { name: 'Blogs', path: '/blogs' },
     { name: 'Contact', path: '#contact' }
   ];
 
