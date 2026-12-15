@@ -53,19 +53,30 @@ function HeroSlideshow() {
   return (
     <div className="absolute inset-0 h-full w-full overflow-hidden bg-slate-900">
       {heroImages.map((image, index) => (
-        <img
-          key={image.src}
-          src={image.src}
-          alt={image.alt}
-          aria-hidden={index !== activeImage}
-          className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-1000 ease-in-out ${
-            index === activeImage ? 'opacity-100' : 'opacity-0'
-          }`}
-          loading="eager"
-          decoding="async"
-        />
+        <React.Fragment key={image.src}>
+          <img
+            src={image.src}
+            alt=""
+            aria-hidden="true"
+            className={`absolute inset-0 h-full w-full scale-110 object-cover object-center blur-2xl transition-opacity duration-1000 ease-in-out ${
+              index === activeImage ? 'opacity-60' : 'opacity-0'
+            }`}
+            loading="eager"
+            decoding="async"
+          />
+          <img
+            src={image.src}
+            alt={image.alt}
+            aria-hidden={index !== activeImage}
+            className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-1000 ease-in-out ${
+              index === activeImage ? 'opacity-100' : 'opacity-0'
+            }`}
+            loading="eager"
+            decoding="async"
+          />
+        </React.Fragment>
       ))}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-slate-950/10" />
     </div>
   );
 }
