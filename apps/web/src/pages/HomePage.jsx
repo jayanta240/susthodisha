@@ -30,12 +30,13 @@ import {
 } from 'lucide-react';
 
 const heroImages = [
-  { src: '/1.jpeg', alt: 'Susthodisha community health service reception' },
-  { src: '/2.jpeg', alt: 'Susthodisha community health outreach' },
-  { src: '/3.jpeg', alt: 'Susthodisha health camp serving children and families' },
-  { src: '/4.jpeg', alt: 'Susthodisha healthcare team' },
-  { src: '/5.jpeg', alt: 'Susthodisha community health centre' },
-  { src: '/6.jpeg', alt: 'Susthodisha community health consultation' }
+  { src: '/HERO%20BANNER%201.jpg.jpeg', alt: 'Susthodisha healthcare and community support' },
+  { src: '/HERO%20BANNER%202.jpg.jpeg', alt: 'Susthodisha community health outreach' },
+  { src: '/HERO%20BANNER%203.jpg.jpeg', alt: 'Susthodisha health camp and patient care' },
+  { src: '/HERO%20BANNER%204.jpg.jpeg', alt: 'Susthodisha healthcare team' },
+  { src: '/HERO%20BANNER%205.jpg.jpeg', alt: 'Susthodisha community health services' },
+  { src: '/HERO%20BANNER%206.webp', alt: 'Susthodisha healthcare initiative' },
+  { src: '/HERO%20BANNER%207.webp', alt: 'Susthodisha community care programme' }
 ];
 
 function HeroSlideshow() {
@@ -44,23 +45,24 @@ function HeroSlideshow() {
   useEffect(() => {
     const intervalId = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % heroImages.length);
-    }, 4000);
+    }, 3000);
 
     return () => window.clearInterval(intervalId);
   }, []);
 
   return (
-    <div className="absolute inset-0 h-full w-full overflow-hidden">
+    <div className="absolute inset-0 h-full w-full overflow-hidden bg-slate-900">
       {heroImages.map((image, index) => (
         <img
           key={image.src}
           src={image.src}
           alt={image.alt}
           aria-hidden={index !== activeImage}
-          className={`absolute inset-0 h-full w-full object-cover object-[62%_center] transition-opacity duration-1000 ease-in-out sm:object-center ${
+          className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-1000 ease-in-out ${
             index === activeImage ? 'opacity-100' : 'opacity-0'
           }`}
-          loading={index === 0 ? 'eager' : 'lazy'}
+          loading="eager"
+          decoding="async"
         />
       ))}
       <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
@@ -172,8 +174,8 @@ function HomePage({ onBookingClick }) {
             <HeroSlideshow />
           </div>
 
-          <div className="absolute inset-0 z-10 bg-slate-950/30 sm:bg-gradient-to-r sm:from-slate-950/60 sm:via-slate-950/35 sm:to-slate-950/5" />
-          <div className="absolute inset-0 z-10 bg-gradient-to-t from-slate-950/20 via-transparent to-slate-950/5 sm:from-slate-950/20 sm:to-slate-950/5" />
+          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-slate-950/65 via-slate-950/30 to-transparent sm:from-slate-950/55 sm:via-slate-950/15 sm:to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-slate-950/20 via-transparent to-slate-950/5" />
 
           <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-16 md:py-20 lg:px-10">
             <motion.div
