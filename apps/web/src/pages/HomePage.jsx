@@ -53,22 +53,35 @@ function HeroSlideshow() {
   return (
     <div className="absolute inset-0 h-full w-full overflow-hidden bg-slate-900">
       {heroImages.map((image, index) => (
-        <picture
+        <div
           key={image.desktop}
-          className={`absolute inset-0 block h-full w-full transition-opacity duration-1000 ease-in-out ${
+          className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ease-in-out ${
             index === activeImage ? 'opacity-100' : 'opacity-0'
           }`}
         >
-          <source media="(max-width: 767px)" srcSet={image.mobile} />
-          <img
-            src={image.desktop}
-            alt={image.alt}
-            aria-hidden={index !== activeImage}
-            className="h-full w-full object-contain object-center md:object-cover"
-            loading={index === 0 ? 'eager' : 'lazy'}
-            decoding="async"
-          />
-        </picture>
+          <picture className="absolute inset-0 block h-full w-full">
+            <source media="(max-width: 767px)" srcSet={image.mobile} />
+            <img
+              src={image.desktop}
+              alt=""
+              aria-hidden="true"
+              className="h-full w-full scale-110 object-cover object-center blur-2xl opacity-55"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </picture>
+          <picture className="absolute inset-0 block h-full w-full">
+            <source media="(max-width: 767px)" srcSet={image.mobile} />
+            <img
+              src={image.desktop}
+              alt={image.alt}
+              aria-hidden={index !== activeImage}
+              className="h-full w-full object-contain object-center"
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+            />
+          </picture>
+        </div>
       ))}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/55 via-slate-950/20 to-transparent sm:from-slate-950/45 sm:via-slate-950/10 sm:to-transparent" />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/15 via-transparent to-slate-950/5" />
@@ -175,7 +188,7 @@ function HomePage({ onBookingClick }) {
       </Helmet>
 
       <div className="min-h-screen">
-        <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-slate-950 sm:min-h-[560px] lg:min-h-[min(68vh,680px)]">
+        <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-slate-950 sm:min-h-[560px] lg:min-h-[clamp(480px,31.25vw,600px)]">
           <div className="absolute inset-0 z-0">
             <HeroSlideshow />
           </div>
