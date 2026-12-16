@@ -30,13 +30,13 @@ import {
 } from 'lucide-react';
 
 const heroImages = [
-  { src: '/HERO%20BANNER%201.jpg.jpeg', alt: 'Susthodisha healthcare and community support' },
-  { src: '/HERO%20BANNER%202.jpg.jpeg', alt: 'Susthodisha community health outreach' },
-  { src: '/HERO%20BANNER%203.jpg.jpeg', alt: 'Susthodisha health camp and patient care' },
-  { src: '/HERO%20BANNER%204.jpg.jpeg', alt: 'Susthodisha healthcare team' },
-  { src: '/HERO%20BANNER%205.jpg.jpeg', alt: 'Susthodisha community health services' },
-  { src: '/HERO%20BANNER%206.webp', alt: 'Susthodisha healthcare initiative' },
-  { src: '/HERO%20BANNER%207.webp', alt: 'Susthodisha community care programme' }
+  { desktop: '/HERO_BANNER_1_desktop_1920x600.jpg', mobile: '/HERO_BANNER_1_mobile_768x1000.jpg', alt: 'Susthodisha healthcare and community support' },
+  { desktop: '/HERO_BANNER_2_desktop_1920x600.jpg', mobile: '/HERO_BANNER_2_mobile_768x1000.jpg', alt: 'Susthodisha community health outreach' },
+  { desktop: '/HERO_BANNER_3_desktop_1920x600.jpg', mobile: '/HERO_BANNER_3_mobile_768x1000.jpg', alt: 'Susthodisha health camp and patient care' },
+  { desktop: '/HERO_BANNER_4_desktop_1920x600.jpg', mobile: '/HERO_BANNER_4_mobile_768x1000.jpg', alt: 'Susthodisha healthcare team' },
+  { desktop: '/HERO_BANNER_5_desktop_1920x600.jpg', mobile: '/HERO_BANNER_5_mobile_768x1000.jpg', alt: 'Susthodisha community health services' },
+  { desktop: '/BANNER_6_desktop_1920x600.jpg', mobile: '/BANNER_6_mobile_768x1000.jpg', alt: 'Susthodisha healthcare initiative' },
+  { desktop: '/HERO_BANNER_7_desktop_1920x600.jpg', mobile: '/HERO_BANNER_7_mobile_768x1000.jpg', alt: 'Susthodisha community care programme' }
 ];
 
 function HeroSlideshow() {
@@ -45,7 +45,7 @@ function HeroSlideshow() {
   useEffect(() => {
     const intervalId = window.setInterval(() => {
       setActiveImage((current) => (current + 1) % heroImages.length);
-    }, 3000);
+    }, 4000);
 
     return () => window.clearInterval(intervalId);
   }, []);
@@ -53,30 +53,25 @@ function HeroSlideshow() {
   return (
     <div className="absolute inset-0 h-full w-full overflow-hidden bg-slate-900">
       {heroImages.map((image, index) => (
-        <React.Fragment key={image.src}>
+        <picture
+          key={image.desktop}
+          className={`absolute inset-0 block h-full w-full transition-opacity duration-1000 ease-in-out ${
+            index === activeImage ? 'opacity-100' : 'opacity-0'
+          }`}
+        >
+          <source media="(max-width: 767px)" srcSet={image.mobile} />
           <img
-            src={image.src}
-            alt=""
-            aria-hidden="true"
-            className={`absolute inset-0 h-full w-full scale-110 object-cover object-center blur-2xl transition-opacity duration-1000 ease-in-out ${
-              index === activeImage ? 'opacity-60' : 'opacity-0'
-            }`}
-            loading="eager"
-            decoding="async"
-          />
-          <img
-            src={image.src}
+            src={image.desktop}
             alt={image.alt}
             aria-hidden={index !== activeImage}
-            className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-1000 ease-in-out ${
-              index === activeImage ? 'opacity-100' : 'opacity-0'
-            }`}
-            loading="eager"
+            className="h-full w-full object-contain object-center md:object-cover"
+            loading={index === 0 ? 'eager' : 'lazy'}
             decoding="async"
           />
-        </React.Fragment>
+        </picture>
       ))}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/25 via-transparent to-slate-950/10" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/55 via-slate-950/20 to-transparent sm:from-slate-950/45 sm:via-slate-950/10 sm:to-transparent" />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/15 via-transparent to-slate-950/5" />
     </div>
   );
 }
@@ -180,7 +175,7 @@ function HomePage({ onBookingClick }) {
       </Helmet>
 
       <div className="min-h-screen">
-        <section className="relative isolate flex min-h-[calc(100svh-4.5rem)] items-center overflow-hidden bg-slate-950 sm:min-h-[calc(100svh-5rem)]">
+        <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-slate-950 sm:min-h-[560px] lg:min-h-[min(68vh,680px)]">
           <div className="absolute inset-0 z-0">
             <HeroSlideshow />
           </div>
