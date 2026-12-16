@@ -2,13 +2,26 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 
 const images = [
-  { src: '/HERO%20BANNER%201.jpg.jpeg', alt: 'Susthodisha healthcare and community support', title: 'Healthcare and community support' },
-  { src: '/HERO%20BANNER%202.jpg.jpeg', alt: 'Susthodisha community health outreach', title: 'Community health outreach' },
-  { src: '/HERO%20BANNER%203.jpg.jpeg', alt: 'Susthodisha health camp and patient care', title: 'Health camp and patient care' },
-  { src: '/HERO%20BANNER%204.jpg.jpeg', alt: 'Susthodisha healthcare team', title: 'Our healthcare team' },
-  { src: '/HERO%20BANNER%205.jpg.jpeg', alt: 'Susthodisha community health services', title: 'Community health services' },
-  { src: '/HERO%20BANNER%206.webp', alt: 'Susthodisha healthcare initiative', title: 'Healthcare initiative' },
-  { src: '/HERO%20BANNER%207.webp', alt: 'Susthodisha community care programme', title: 'Community care programme' }
+  { src: '/1.jpeg', alt: 'Susthodisha community healthcare activity', title: 'Community healthcare' },
+  { src: '/2.jpeg', alt: 'Susthodisha community health outreach', title: 'Community outreach' },
+  { src: '/3.jpeg', alt: 'Susthodisha health camp', title: 'Health camp' },
+  { src: '/4.jpeg', alt: 'Susthodisha healthcare team', title: 'Healthcare team' },
+  { src: '/5.jpeg', alt: 'Susthodisha community health initiative', title: 'Community initiative' },
+  { src: '/6.jpeg', alt: 'Susthodisha patient care activity', title: 'Patient care' },
+  { src: '/clinic-reception.jpg', alt: 'Susthodisha clinic reception', title: 'Clinic reception' },
+  { src: '/HERO_BANNER_1_desktop_1920x600.jpg', alt: 'Susthodisha healthcare and community support', title: 'Healthcare and community support' },
+  { src: '/HERO_BANNER_2_desktop_1920x600.jpg', alt: 'Susthodisha community health outreach', title: 'Community health outreach' },
+  { src: '/HERO_BANNER_3_desktop_1920x600.jpg', alt: 'Susthodisha health camp and patient care', title: 'Health camp and patient care' },
+  { src: '/HERO_BANNER_4_desktop_1920x600.jpg', alt: 'Susthodisha healthcare team', title: 'Our healthcare team' },
+  { src: '/HERO_BANNER_5_desktop_1920x600.jpg', alt: 'Susthodisha community health services', title: 'Community health services' },
+  { src: '/BANNER_6_desktop_1920x600.jpg', alt: 'Susthodisha healthcare initiative', title: 'Healthcare initiative' },
+  { src: '/HERO_BANNER_7_desktop_1920x600.jpg', alt: 'Susthodisha community care programme', title: 'Community care programme' },
+  { src: '/BANNER_1_desktop_1920x600.jpg', alt: 'Susthodisha health and wellness programme', title: 'Health and wellness programme' },
+  { src: '/BANNER_2_desktop_1920x600.jpg', alt: 'Susthodisha patient support programme', title: 'Patient support programme' },
+  { src: '/BANNER_3_desktop_1920x600.jpg', alt: 'Susthodisha medical outreach', title: 'Medical outreach' },
+  { src: '/BANNER_4_desktop_1920x600.jpg', alt: 'Susthodisha healthcare services', title: 'Healthcare services' },
+  { src: '/BANNER_5_desktop_1920x600.jpg', alt: 'Susthodisha community care', title: 'Community care' },
+  { src: '/BANNER_6_desktop_1920x600.jpg', alt: 'Susthodisha community health initiative', title: 'Community health initiative' }
 ];
 
 export default function GalleryPage() {
@@ -30,16 +43,16 @@ export default function GalleryPage() {
         </section>
         <section className="py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {images.map((image) => (
-                <figure key={image.src} className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+                <figure key={image.src} className="overflow-hidden rounded-xl bg-white shadow-sm ring-1 ring-slate-200">
                   <div className="flex aspect-[4/3] w-full items-center justify-center bg-slate-50 p-2">
                     <img
                       src={image.src}
                       alt={image.alt}
                       loading="lazy"
                       decoding="async"
-                      className="max-h-full max-w-full object-contain"
+                      className="h-full w-full object-contain"
                     />
                   </div>
                   <figcaption className="px-5 py-4 text-sm font-semibold text-slate-800">{image.title}</figcaption>
