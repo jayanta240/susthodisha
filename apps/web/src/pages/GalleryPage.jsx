@@ -21,7 +21,6 @@ const images = [
   { src: '/BANNER_3_desktop_1920x600.jpg', alt: 'Susthodisha medical outreach', title: 'Medical outreach' },
   { src: '/BANNER_4_desktop_1920x600.jpg', alt: 'Susthodisha healthcare services', title: 'Healthcare services' },
   { src: '/BANNER_5_desktop_1920x600.jpg', alt: 'Susthodisha community care', title: 'Community care' },
-  { src: '/BANNER_6_desktop_1920x600.jpg', alt: 'Susthodisha community health initiative', title: 'Community health initiative' }
 ];
 
 export default function GalleryPage() {
