@@ -77,13 +77,21 @@ function Header({ onBookingClick }) {
             ))}
           </nav>
 
-          <div className="hidden xl:block">
+          <div className="hidden items-center gap-3 xl:flex">
             <Button
               onClick={onBookingClick}
               className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-200 active:scale-[0.98]"
             >
               Book appointment
             </Button>
+            <a
+              href="https://chat.whatsapp.com/CzN6OqYfasGIypazZCBq6c?s=cl&p=a&iam=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center justify-center rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-black shadow-sm transition-colors duration-200 hover:bg-slate-50 hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            >
+              Join WhatsApp
+            </a>
           </div>
 
           <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
@@ -122,6 +130,15 @@ function Header({ onBookingClick }) {
                 >
                   Book appointment
                 </Button>
+                <a
+                  href="https://chat.whatsapp.com/CzN6OqYfasGIypazZCBq6c?s=cl&p=a&iam=2"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsSheetOpen(false)}
+                  className="mt-2 inline-flex h-11 w-full items-center justify-center rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-black shadow-sm transition-colors duration-200 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                >
+                  Join WhatsApp
+                </a>
               </div>
             </SheetContent>
           </Sheet>
