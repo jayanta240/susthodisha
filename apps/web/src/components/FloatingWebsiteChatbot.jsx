@@ -81,7 +81,7 @@ function getAnswer(question, previousService) {
   }
 
   // Broad service questions must be handled before matching individual service keywords.
-  if (/(all services|list of services|services list|what services|which services|services do you provide|services are available|tell me about services|about your services|show.*services|every service|facilities do you provide)/.test(q) ||
+  if (/(all services|list.*services|services list|what services|what are your services|which services|services do you provide|services are available|tell me .*services|about your services|show.*services|every service|what do you offer|what does susthodisha offer|facilities do you provide)/.test(q) ||
       /^(services|service|facilities|offerings)$/.test(q)) {
     return serviceListAnswer();
   }
