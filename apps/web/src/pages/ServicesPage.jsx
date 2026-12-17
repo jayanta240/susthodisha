@@ -40,16 +40,16 @@ function ServicesPage({ onBookingClick }) {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
-                    className="group flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg"
+                    className="group flex h-full min-h-[280px] flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-primary/30 hover:shadow-lg sm:p-7"
                   >
-                    <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-rose-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
+                    <div className="mb-1 flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-primary transition-colors group-hover:bg-primary group-hover:text-white">
                       <Icon className="h-6 w-6" />
                     </div>
-                    <h2 className="text-xl font-semibold text-slate-900">{service.title}</h2>
+                    <h2 className="min-h-[3.5rem] text-xl font-semibold leading-snug text-slate-900">{service.title}</h2>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{service.summary}</p>
                     <Link
                       to={`/services/${service.slug}`}
-                      className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-primary hover:gap-3"
+                      className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-primary transition-all hover:gap-3"
                     >
                       Learn more <ArrowRight className="h-4 w-4" />
                     </Link>
