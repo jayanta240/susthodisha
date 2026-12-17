@@ -188,14 +188,14 @@ function HomePage({ onBookingClick }) {
           <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-slate-950/50 via-slate-950/18 to-transparent" />
           <div className="pointer-events-none absolute inset-0 z-10 bg-black/5" />
 
-          <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16 md:py-20 lg:px-10">
+          <div className="relative z-20 mx-auto flex w-full max-w-7xl justify-start px-5 py-14 text-left sm:px-8 sm:py-16 md:py-20 lg:px-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.75 }}
-              className="max-w-2xl space-y-6 sm:space-y-7 md:space-y-8"
+              className="w-full max-w-2xl space-y-6 text-left sm:space-y-7 md:space-y-8"
             >
-              <h1 className="max-w-2xl text-3xl font-bold leading-[1.12] tracking-tight text-white min-[390px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
+              <h1 className="max-w-2xl text-left text-3xl font-bold leading-[1.12] tracking-tight text-white min-[390px]:text-4xl sm:text-5xl md:text-6xl lg:text-7xl">
                 Your trusted partner for quality eye care
               </h1>
 
