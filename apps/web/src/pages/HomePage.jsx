@@ -35,6 +35,11 @@ const heroImages = [
   { desktop: '/HERO_BANNER_3_desktop_1920x600.jpg', mobile: '/HERO_BANNER_3_mobile_768x1000.jpg', alt: 'Susthodisha health camp and patient care' },
   { desktop: '/HERO_BANNER_4_desktop_1920x600.jpg', mobile: '/HERO_BANNER_4_mobile_768x1000.jpg', alt: 'Susthodisha healthcare team' },
   { desktop: '/HERO_BANNER_5_desktop_1920x600.jpg', mobile: '/HERO_BANNER_5_mobile_768x1000.jpg', alt: 'Susthodisha community health services' },
+  { desktop: '/BANNER_1_desktop_1920x600.jpg', mobile: '/BANNER_1_mobile_768x1000.jpg', alt: 'Susthodisha health and wellness programme' },
+  { desktop: '/BANNER_2_desktop_1920x600.jpg', mobile: '/BANNER_2_mobile_768x1000.jpg', alt: 'Susthodisha patient support programme' },
+  { desktop: '/BANNER_3_desktop_1920x600.jpg', mobile: '/BANNER_3_mobile_768x1000.jpg', alt: 'Susthodisha medical outreach' },
+  { desktop: '/BANNER_4_desktop_1920x600.jpg', mobile: '/BANNER_4_mobile_768x1000.jpg', alt: 'Susthodisha healthcare services' },
+  { desktop: '/BANNER_5_desktop_1920x600.jpg', mobile: '/BANNER_5_mobile_768x1000.jpg', alt: 'Susthodisha community care' },
   { desktop: '/BANNER_6_desktop_1920x600.jpg', mobile: '/BANNER_6_mobile_768x1000.jpg', alt: 'Susthodisha healthcare initiative' },
   { desktop: '/HERO_BANNER_7_desktop_1920x600.jpg', mobile: '/HERO_BANNER_7_mobile_768x1000.jpg', alt: 'Susthodisha community care programme' }
 ];
