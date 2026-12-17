@@ -2,25 +2,25 @@ import React from 'react';
 import { Helmet } from 'react-helmet';
 
 const images = [
-  { src: '/1.jpeg', alt: 'Susthodisha community healthcare activity', title: 'Community healthcare' },
-  { src: '/2.jpeg', alt: 'Susthodisha community health outreach', title: 'Community outreach' },
-  { src: '/3.jpeg', alt: 'Susthodisha health camp', title: 'Health camp' },
-  { src: '/4.jpeg', alt: 'Susthodisha healthcare team', title: 'Healthcare team' },
-  { src: '/5.jpeg', alt: 'Susthodisha community health initiative', title: 'Community initiative' },
-  { src: '/6.jpeg', alt: 'Susthodisha patient care activity', title: 'Patient care' },
+  { src: '/1.jpeg', alt: 'Susthodisha community healthcare photograph 1', title: 'Community healthcare' },
+  { src: '/2.jpeg', alt: 'Susthodisha community healthcare photograph 2', title: 'Community outreach' },
+  { src: '/3.jpeg', alt: 'Susthodisha community healthcare photograph 3', title: 'Health camp' },
+  { src: '/4.jpeg', alt: 'Susthodisha community healthcare photograph 4', title: 'Healthcare team' },
+  { src: '/5.jpeg', alt: 'Susthodisha community healthcare photograph 5', title: 'Community initiative' },
+  { src: '/6.jpeg', alt: 'Susthodisha community healthcare photograph 6', title: 'Patient care' },
   { src: '/clinic-reception.jpg', alt: 'Susthodisha clinic reception', title: 'Clinic reception' },
-  { src: '/HERO_BANNER_1_desktop_1920x600.jpg', alt: 'Susthodisha healthcare and community support', title: 'Healthcare and community support' },
-  { src: '/HERO_BANNER_2_desktop_1920x600.jpg', alt: 'Susthodisha community health outreach', title: 'Community health outreach' },
-  { src: '/HERO_BANNER_3_desktop_1920x600.jpg', alt: 'Susthodisha health camp and patient care', title: 'Health camp and patient care' },
-  { src: '/HERO_BANNER_4_desktop_1920x600.jpg', alt: 'Susthodisha healthcare team', title: 'Our healthcare team' },
-  { src: '/HERO_BANNER_5_desktop_1920x600.jpg', alt: 'Susthodisha community health services', title: 'Community health services' },
-  { src: '/BANNER_6_desktop_1920x600.jpg', alt: 'Susthodisha healthcare initiative', title: 'Healthcare initiative' },
-  { src: '/HERO_BANNER_7_desktop_1920x600.jpg', alt: 'Susthodisha community care programme', title: 'Community care programme' },
-  { src: '/BANNER_1_desktop_1920x600.jpg', alt: 'Susthodisha health and wellness programme', title: 'Health and wellness programme' },
-  { src: '/BANNER_2_desktop_1920x600.jpg', alt: 'Susthodisha patient support programme', title: 'Patient support programme' },
-  { src: '/BANNER_3_desktop_1920x600.jpg', alt: 'Susthodisha medical outreach', title: 'Medical outreach' },
-  { src: '/BANNER_4_desktop_1920x600.jpg', alt: 'Susthodisha healthcare services', title: 'Healthcare services' },
-  { src: '/BANNER_5_desktop_1920x600.jpg', alt: 'Susthodisha community care', title: 'Community care' },
+  { src: '/HERO_BANNER_1_desktop_1920x600.jpg', alt: 'Susthodisha healthcare and community support', title: 'healthcare and community support' },
+  { src: '/HERO_BANNER_2_desktop_1920x600.jpg', alt: 'Susthodisha community health outreach', title: 'community health outreach' },
+  { src: '/HERO_BANNER_3_desktop_1920x600.jpg', alt: 'Susthodisha health camp and patient care', title: 'health camp and patient care' },
+  { src: '/HERO_BANNER_4_desktop_1920x600.jpg', alt: 'Susthodisha healthcare team', title: 'healthcare team' },
+  { src: '/HERO_BANNER_5_desktop_1920x600.jpg', alt: 'Susthodisha community health services', title: 'community health services' },
+  { src: '/BANNER_1_desktop_1920x600.jpg', alt: 'Susthodisha health and wellness programme', title: 'health and wellness programme' },
+  { src: '/BANNER_2_desktop_1920x600.jpg', alt: 'Susthodisha patient support programme', title: 'patient support programme' },
+  { src: '/BANNER_3_desktop_1920x600.jpg', alt: 'Susthodisha medical outreach', title: 'medical outreach' },
+  { src: '/BANNER_4_desktop_1920x600.jpg', alt: 'Susthodisha healthcare services', title: 'healthcare services' },
+  { src: '/BANNER_5_desktop_1920x600.jpg', alt: 'Susthodisha community care', title: 'community care' },
+  { src: '/BANNER_6_desktop_1920x600.jpg', alt: 'Susthodisha healthcare initiative', title: 'healthcare initiative' },
+  { src: '/HERO_BANNER_7_desktop_1920x600.jpg', alt: 'Susthodisha community care programme', title: 'community care programme' }
 ];
 
 export default function GalleryPage() {
