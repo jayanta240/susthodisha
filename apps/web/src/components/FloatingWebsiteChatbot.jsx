@@ -127,7 +127,6 @@ function FloatingWebsiteChatbot({ onBookingClick }) {
     { id: 1, role: 'assistant', text: 'Hello! I’m the Susthodisha website assistant. Ask me about our services, specialities, appointments or contact details.' }
   ]);
   const [lastService, setLastService] = useState(null);
-  const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef(null);
 
   const suggestions = useMemo(() => QUICK_QUESTIONS, []);
@@ -143,7 +142,6 @@ function FloatingWebsiteChatbot({ onBookingClick }) {
     ]);
     if (answer.service) setLastService(answer.service);
     setInput('');
-    setIsTyping(false);
     requestAnimationFrame(() => scrollRef.current?.scrollTo({ top: scrollRef.current.scrollHeight, behavior: 'smooth' }));
   };
 
