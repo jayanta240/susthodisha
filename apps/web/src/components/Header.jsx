@@ -50,9 +50,9 @@ function Header({ onBookingClick }) {
         isScrolled ? 'shadow-md' : 'shadow-sm'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex h-16 items-center justify-between sm:h-[4.5rem] lg:h-20">
-          <Link to="/" className="flex items-center group">
+      <div className="mx-auto w-full max-w-[1600px] px-4 sm:px-6 xl:px-8 2xl:px-10">
+        <div className="flex h-16 min-w-0 items-center justify-between gap-4 sm:h-[4.5rem] lg:h-20">
+          <Link to="/" className="flex shrink-0 items-center group">
             <img
               src="/susthodisha-logo.png"
               alt="Suthodisha logo"
@@ -60,13 +60,13 @@ function Header({ onBookingClick }) {
             />
           </Link>
 
-          <nav className="hidden items-center gap-4 xl:gap-6 xl:flex">
+          <nav className="hidden min-w-0 flex-1 items-center justify-center gap-3 xl:flex 2xl:gap-5">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.path}
                 onClick={(e) => handleNavClick(e, link.path)}
-                className={`text-sm font-semibold text-slate-700 transition-all duration-200 hover:text-primary ${
+                className={`whitespace-nowrap text-[13px] font-semibold text-slate-700 transition-all duration-200 hover:text-primary 2xl:text-sm ${
                   location.pathname === link.path
                     ? 'text-primary font-semibold'
                      : 'text-slate-700'
@@ -77,10 +77,10 @@ function Header({ onBookingClick }) {
             ))}
           </nav>
 
-          <div className="hidden items-center gap-3 xl:flex">
+          <div className="hidden shrink-0 items-center justify-end gap-2 xl:flex 2xl:gap-3">
             <Button
               onClick={onBookingClick}
-              className="bg-primary hover:bg-primary/90 text-primary-foreground transition-all duration-200 active:scale-[0.98]"
+              className="whitespace-nowrap bg-primary px-3 text-sm hover:bg-primary/90 text-primary-foreground transition-all duration-200 active:scale-[0.98] 2xl:px-4"
             >
               Book appointment
             </Button>
@@ -88,7 +88,7 @@ function Header({ onBookingClick }) {
               href="https://chat.whatsapp.com/CzN6OqYfasGIypazZCBq6c?s=cl&p=a&iam=2"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex h-10 items-center justify-center rounded-md border border-slate-300 bg-white px-4 text-sm font-semibold text-black shadow-sm transition-colors duration-200 hover:bg-slate-50 hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="inline-flex h-10 items-center justify-center whitespace-nowrap rounded-md border border-slate-300 bg-white px-3 text-sm font-semibold text-black shadow-sm transition-colors duration-200 hover:bg-slate-50 hover:border-slate-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 2xl:px-4"
             >
               Join WhatsApp
             </a>
