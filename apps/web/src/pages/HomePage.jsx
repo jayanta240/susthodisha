@@ -70,7 +70,7 @@ function HeroSlideshow() {
               src={image.desktop}
               alt={image.alt}
               aria-hidden={index !== activeImage}
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full scale-[1.28] object-cover object-center sm:scale-[1.18] lg:scale-[1.12]"
               loading={index === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
@@ -180,7 +180,7 @@ function HomePage({ onBookingClick }) {
       </Helmet>
 
       <div className="min-h-screen">
-        <section className="relative isolate flex min-h-[560px] items-center overflow-hidden bg-slate-950 sm:min-h-[560px] lg:aspect-[16/5] lg:min-h-0 lg:max-h-[680px]">
+        <section className="relative isolate flex min-h-[640px] items-center overflow-hidden bg-slate-950 pt-16 sm:min-h-[620px] sm:pt-12 lg:aspect-[16/5] lg:min-h-[620px] lg:max-h-[720px] lg:pt-0">
           <div className="absolute inset-0 z-0">
             <HeroSlideshow />
           </div>
@@ -188,7 +188,7 @@ function HomePage({ onBookingClick }) {
           <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-slate-950/50 via-slate-950/18 to-transparent" />
           <div className="pointer-events-none absolute inset-0 z-10 bg-black/5" />
 
-          <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-16 md:py-20 lg:px-10">
+          <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-14 sm:px-8 sm:py-16 md:py-20 lg:px-10">
             <motion.div
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
