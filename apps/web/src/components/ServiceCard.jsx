@@ -11,22 +11,22 @@ function ServiceCard({ icon: Icon, title, description, href, delay = 0 }) {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, delay }}
-      className="bg-card rounded-2xl p-8 shadow-md hover:shadow-xl transition-all duration-300 group hover:-translate-y-1"
+      className="flex h-full min-h-[270px] flex-col rounded-2xl bg-card p-6 shadow-md transition-all duration-300 group hover:-translate-y-1 hover:shadow-xl sm:p-7"
       style={{
         boxShadow: '0 4px 6px -1px rgba(196, 30, 58, 0.05), 0 2px 4px -1px rgba(196, 30, 58, 0.03)'
       }}
     >
-      <div className="flex flex-col space-y-4">
-        <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+      <div className="flex h-full flex-col gap-4">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-primary/10 transition-all duration-300 group-hover:scale-105 group-hover:bg-primary">
           <Icon className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors duration-300" />
         </div>
-        <h3 className="text-xl font-semibold text-foreground">
+        <h3 className="min-h-[3.5rem] text-xl font-semibold leading-snug text-foreground">
           {title}
         </h3>
-        <p className="text-muted-foreground leading-relaxed">
+        <p className="min-h-[4.5rem] flex-1 text-base leading-relaxed text-muted-foreground">
           {description}
         </p>
-        <span className="inline-flex items-center gap-2 pt-2 text-sm font-semibold text-primary group-hover:gap-3 transition-all">
+        <span className="mt-auto inline-flex items-center gap-2 pt-3 text-sm font-semibold text-primary transition-all group-hover:gap-3">
           Learn more <ArrowRight className="h-4 w-4" />
         </span>
       </div>
