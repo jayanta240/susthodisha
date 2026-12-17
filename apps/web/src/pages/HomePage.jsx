@@ -68,28 +68,15 @@ function HeroSlideshow() {
             <source media="(max-width: 767px)" srcSet={image.mobile} />
             <img
               src={image.desktop}
-              alt=""
-              aria-hidden="true"
-              className="h-full w-full scale-110 object-cover object-center blur-2xl opacity-55"
-              loading={index === 0 ? 'eager' : 'lazy'}
-              decoding="async"
-            />
-          </picture>
-          <picture className="absolute inset-0 block h-full w-full">
-            <source media="(max-width: 767px)" srcSet={image.mobile} />
-            <img
-              src={image.desktop}
               alt={image.alt}
               aria-hidden={index !== activeImage}
-              className="h-full w-full object-contain object-center"
+              className="h-full w-full object-cover object-center"
               loading={index === 0 ? 'eager' : 'lazy'}
               decoding="async"
             />
           </picture>
         </div>
       ))}
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-slate-950/55 via-slate-950/20 to-transparent sm:from-slate-950/45 sm:via-slate-950/10 sm:to-transparent" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/15 via-transparent to-slate-950/5" />
     </div>
   );
 }
@@ -193,13 +180,13 @@ function HomePage({ onBookingClick }) {
       </Helmet>
 
       <div className="min-h-screen">
-        <section className="relative isolate flex min-h-[620px] items-center overflow-hidden bg-slate-950 sm:min-h-[560px] lg:min-h-[clamp(480px,31.25vw,600px)]">
+        <section className="relative isolate flex min-h-[560px] items-center overflow-hidden bg-slate-950 sm:min-h-[560px] lg:aspect-[16/5] lg:min-h-0 lg:max-h-[680px]">
           <div className="absolute inset-0 z-0">
             <HeroSlideshow />
           </div>
 
-          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-slate-950/65 via-slate-950/30 to-transparent sm:from-slate-950/55 sm:via-slate-950/15 sm:to-transparent" />
-          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-slate-950/20 via-transparent to-slate-950/5" />
+          <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-r from-slate-950/50 via-slate-950/18 to-transparent" />
+          <div className="pointer-events-none absolute inset-0 z-10 bg-black/5" />
 
           <div className="relative z-20 mx-auto w-full max-w-7xl px-5 py-10 sm:px-8 sm:py-16 md:py-20 lg:px-10">
             <motion.div
