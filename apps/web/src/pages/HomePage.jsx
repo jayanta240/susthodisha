@@ -117,9 +117,9 @@ function HomePage({ onBookingClick }) {
       description: 'Completely free cataract surgery for eligible patients under our community program'
     },
     {
-      title: 'Diagnostics discount',
+      title: 'Pathology & imaging tests',
       price: '40% OFF',
-      description: 'Save 40% on all eye diagnostic tests including retinal scans and field tests'
+      description: 'Save 40% on all pathology and imaging tests, with free home sample collection and report delivery.'
     },
     {
       title: 'Eyeglasses deal',
@@ -175,7 +175,7 @@ function HomePage({ onBookingClick }) {
         <title>Eye Care Clinic - Affordable Eye Care Services</title>
         <meta
           name="description"
-          content="Expert eye care services starting from ₹100. Free cataract surgery, 40% OFF diagnostics, and eyeglasses from ₹500. Book your appointment today."
+          content="Healthcare services from Susthodisha, including 40% savings on pathology and imaging tests with free home sample collection and report delivery. Book your appointment today."
         />
       </Helmet>
 
@@ -203,7 +203,7 @@ function HomePage({ onBookingClick }) {
                 {[
                   'Expert consultation from ₹100',
                   'Free cataract surgery program',
-                  'Diagnostics at 40% discount',
+                  '40% off pathology & imaging tests',
                   'Eyeglasses starting from ₹500'
                 ].map((item, index) => (
                   <motion.div
