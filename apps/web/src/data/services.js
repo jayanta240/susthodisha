@@ -345,7 +345,7 @@ export const services = [
       {
         heading: 'Our Home ECG Testing Services',
         items: [
-          { title: 'ECG Test at Home', body: 'This service may be particularly convenient for:', points: ['Elderly individuals.', 'Patients with limited mobility.', 'Individuals recovering after hospitalisation.', 'Patients advised to undergo ECG testing by their doctors.', 'Individuals who find travelling to diagnostic centres difficult.'] },
+          { title: 'ECG Test at Home', body: 'TThis service may be particularly convenient for:', points: ['Elderly individuals.', 'Patients with limited mobility.', 'Individuals recovering after hospitalisation.', 'Patients advised to undergo ECG testing by their doctors.', 'Individuals who find travelling to diagnostic centres difficult.'] },
           { title: 'ECG Testing for Senior Citizens', body: "Older adults may require periodic cardiac assessments based on their medical history and doctor's recommendations. Home ECG recording can offer additional convenience to senior citizens who have difficulty travelling." },
           { title: 'ECG for Doctor-Recommended Assessments', body: 'Doctors may recommend an ECG as part of an assessment for certain symptoms or medical conditions. Susthodisha helps patients enquire about ECG recording arrangements at home, subject to service availability and clinical requirements.' },
           { title: 'Convenient Diagnostic Support', body: 'Our objective is to simplify access to essential diagnostic investigations by helping patients understand service availability, scheduling and the next steps involved in arranging an ECG test at home.' },

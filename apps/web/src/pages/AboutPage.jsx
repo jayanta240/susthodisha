@@ -30,7 +30,7 @@ function AboutPage({ onBookingClick }) {
       <Helmet>
         <title>About Susthodisha & Behala Sumangala | Community Healthcare Kolkata</title>
         <meta name="description" content="Learn how Susthodisha, a community healthcare initiative by Behala Sumangala Public Charitable Trust, works to make essential healthcare accessible, affordable and inclusive." />
-        <link rel="canonical" href="https://www.susthodisha.com/about" />
+        <link rel="canonical" href="https://susthodisha.com/about" />
       </Helmet>
 
       <div className="pt-16 sm:pt-[4.5rem] lg:pt-20">

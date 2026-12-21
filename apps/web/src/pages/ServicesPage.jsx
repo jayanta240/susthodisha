@@ -12,7 +12,7 @@ function ServicesPage({ onBookingClick }) {
       <Helmet>
         <title>Our Healthcare Services | Susthodisha</title>
         <meta name="description" content="Susthodisha provides patient-focused healthcare services, diagnostic support and comprehensive eye-care solutions at affordable costs for Thakurpukur, Behala, Joka and nearby communities." />
-        <link rel="canonical" href="https://www.susthodisha.com/services" />
+        <link rel="canonical" href="https://susthodisha.com/services" />
       </Helmet>
 
       <div className="pt-16 sm:pt-[4.5rem] lg:pt-20">
