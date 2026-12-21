@@ -26,7 +26,7 @@ function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
           <div className="space-y-4">
             <img
-              src="/susthodisha-health-initiative-logo.webp"
+              src="/susthodisha-logo.png"
               alt="Suthodisha logo"
               className="h-auto w-[220px] max-h-24 object-contain"
             />
