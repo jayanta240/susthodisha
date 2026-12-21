@@ -1,5 +1,5 @@
-
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, Facebook, Instagram } from 'lucide-react';
 
 function Footer() {
@@ -7,7 +7,7 @@ function Footer() {
 
   const socialLinks = [
     { icon: Facebook, href: 'https://facebook.com', label: 'Facebook' }, // Add Links
-    { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' },// Add Links
+    { icon: Instagram, href: 'https://instagram.com', label: 'Instagram' }, // Add Links
   ];
 
   const quickLinks = [
@@ -27,7 +27,7 @@ function Footer() {
           <div className="space-y-4">
             <img
               src="/susthodisha-logo.png"
-              alt="Suthodisha logo"
+              alt="Susthodisha logo"
               className="h-auto w-[220px] max-h-24 object-contain"
             />
             <p className="text-muted-foreground leading-relaxed">
@@ -36,9 +36,7 @@ function Footer() {
           </div>
 
           <div className="space-y-4">
-            <span className="text-lg font-semibold">
-              Contact details
-            </span>
+            <span className="text-lg font-semibold">Contact details</span>
             <div className="space-y-3">
               <div className="flex items-center gap-3">
                 <Phone className="w-5 h-5 text-primary flex-shrink-0" />
@@ -54,26 +52,22 @@ function Footer() {
               </div>
               <div className="flex items-center gap-3">
                 <MapPin className="w-5 h-5 text-primary flex-shrink-0" />
-                <span className="text-muted-foreground">
-                  kolkata
-                </span>
+                <span className="text-muted-foreground">Kolkata</span>
               </div>
             </div>
           </div>
 
           <div className="space-y-4">
-            <span className="text-lg font-semibold">
-              Quick links
-            </span>
+            <span className="text-lg font-semibold">Quick links</span>
             <div className="flex flex-col gap-3">
-              {quickLinks.map((link) => ( 
-                <a
+              {quickLinks.map((link) => (
+                <Link
                   key={link.name}
-                  href={link.href}
+                  to={link.href}
                   className="text-muted-foreground hover:text-primary transition-colors duration-200 w-fit"
                 >
                   {link.name}
-                </a>
+                </Link>
               ))}
             </div>
           </div>
@@ -82,15 +76,15 @@ function Footer() {
         <div className="mt-12 pt-8 border-t border-primary/20">
           <div className="flex flex-col md:flex-row items-center justify-between gap-6">
             <p className="text-sm text-muted-foreground">
-              © {currentYear} Eye Care Clinic. All rights reserved.
+              © {currentYear} Susthodisha. All rights reserved.
             </p>
             <div className="flex items-center gap-6">
-              <a
-                href="#privacy"
+              <Link
+                to="/privacy-policy"
                 className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
               >
                 Privacy Policy
-              </a>
+              </Link>
               <a
                 href="#terms"
                 className="text-sm text-muted-foreground hover:text-primary transition-colors duration-200"
