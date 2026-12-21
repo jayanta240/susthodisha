@@ -13,7 +13,6 @@ import CommunityOutreachPage from './pages/CommunityOutreachPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import BlogsPage from './pages/BlogsPage.jsx';
 import BookingModal from './components/BookingModal.jsx';
-import FloatingWhatsAppButton from './components/FloatingWhatsAppButton.jsx';
 import FloatingWebsiteChatbot from './components/FloatingWebsiteChatbot.jsx';
 import ScrollToTopButton from './components/ScrollToTopButton.jsx';
 
@@ -47,7 +46,6 @@ function App() {
         <Footer />
         <BookingModal isOpen={isBookingModalOpen} onClose={handleCloseBookingModal} />
         <FloatingWebsiteChatbot onBookingClick={handleOpenBookingModal} />
-        <FloatingWhatsAppButton />
         <ScrollToTopButton />
         <Toaster />
       </div>
