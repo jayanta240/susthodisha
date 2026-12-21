@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Route, Routes, BrowserRouter as Router } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
@@ -12,6 +11,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import CommunityOutreachPage from './pages/CommunityOutreachPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import BlogsPage from './pages/BlogsPage.jsx';
+import PrivacyPolicyPage from './pages/PrivacyPolicyPage.jsx';
 import BookingModal from './components/BookingModal.jsx';
 import FloatingWebsiteChatbot from './components/FloatingWebsiteChatbot.jsx';
 import ScrollToTopButton from './components/ScrollToTopButton.jsx';
@@ -41,6 +41,7 @@ function App() {
             <Route path="/community-outreach" element={<CommunityOutreachPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           </Routes>
         </main>
         <Footer />
