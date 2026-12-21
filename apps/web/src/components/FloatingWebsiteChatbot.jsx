@@ -81,7 +81,9 @@ function getAnswer(question, previousService) {
   }
 
   // Broad service questions must be handled before matching individual service keywords.
-  if (/(all services|list.*services|services list|what services|what are your services|which services|services do you provide|services are available|tell me .*services|about your services|show.*services|every service|what do you offer|what does susthodisha offer|facilities do you provide)/.test(q) ||
+  // Allow natural phrasing such as "What are the services?" and "What services do you offer?"
+  if (/(all services|list.*services|services list|what services|what are (the|your|all)? ?services|which services|services do you provide|services are available|tell me .*services|about your services|show.*services|every service|what do you offer|what does susthodisha offer|facilities do you provide|what are (the|your)? ?facilities|what do you provide)/.test(q) ||
+      /\b(what|which|show|list|tell me about)\b.*\b(services?|facilities|offerings)\b/.test(q) ||
       /^(services|service|facilities|offerings)$/.test(q)) {
     return serviceListAnswer();
   }
@@ -195,7 +197,7 @@ function FloatingWebsiteChatbot({ onBookingClick }) {
       {isOpen && (
         <section
           aria-label="Susthodisha website chatbot"
-          className="fixed bottom-24 right-4 z-[60] flex h-[min(620px,calc(100dvh-8rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:bottom-24 sm:right-6"
+          className="fixed inset-x-3 bottom-3 top-3 z-[60] flex h-auto min-h-0 w-auto flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl sm:inset-x-auto sm:top-auto sm:bottom-24 sm:right-6 sm:h-[min(620px,calc(100dvh-8rem))] sm:w-[min(390px,calc(100vw-2rem))]"
         >
           <header className="flex items-center justify-between bg-primary px-4 py-4 text-white">
             <div className="flex min-w-0 items-center gap-3">
@@ -208,7 +210,7 @@ function FloatingWebsiteChatbot({ onBookingClick }) {
             <button type="button" onClick={() => setIsOpen(false)} aria-label="Close chat" className="rounded-full p-2 transition hover:bg-white/15"><X className="h-5 w-5" /></button>
           </header>
 
-          <div ref={scrollRef} className="flex-1 space-y-4 overflow-y-auto bg-slate-50 p-4">
+          <div ref={scrollRef} className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain bg-slate-50 p-4">
             <div className="flex items-center gap-2 text-[11px] text-slate-500"><Sparkles className="h-3.5 w-3.5 text-primary" /> Answers are based on information published on this website.</div>
             {messages.map((message) => (
               <div key={message.id} className={message.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
