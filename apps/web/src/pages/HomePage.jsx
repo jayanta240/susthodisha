@@ -128,23 +128,45 @@ function HomePage({ onBookingClick }) {
     }
   ];
 
+  const [showAllTestimonials, setShowAllTestimonials] = useState(false);
+
+  // Patient feedback transcribed from the Google review screenshots supplied by the clinic.
   const testimonials = [
     {
       rating: 5,
-      review: 'Very caring and affordable service. The doctors took their time to explain everything and the staff was extremely helpful.',
-      patientName: 'Meera Desai'
+      review: 'I had a wonderful experience at Susthodisha Health Center. The staff were polite, helpful, and supportive. The service was excellent, and the overall environment was welcoming and comfortable. I truly appreciate their care and professionalism. Highly recommended!',
+      patientName: 'Rimi Das'
     },
     {
       rating: 5,
-      review: 'Excellent experience. Got my cataract surgery done here and the results are amazing. Highly recommend their services.',
-      patientName: 'Amit Verma'
+      review: 'Doctors and other facilities are really very good and of low cost.',
+      patientName: 'Abhishek Das'
     },
     {
       rating: 5,
-      review: 'Best eye clinic in the city. Modern equipment and professional staff. My whole family comes here for eye care.',
-      patientName: 'Lakshmi Iyer'
+      review: "As a visitor to Susthodisha in Thakurpukur Bazar, Behala, I'm truly impressed by their commitment to providing affordable healthcare. The Community Health Centre's mission to offer accessible medical services, regardless of financial ...",
+      patientName: 'Raj Mondal'
+    },
+    {
+      rating: 5,
+      review: "Such a nice clinic. Well Behaviour and good treatment. Don't hesitate to visit. I am totally pleased.",
+      patientName: 'Priti Chakraborty'
+    },
+    {
+      rating: 5,
+      review: 'The initiative here is very good and every arrangement is professional, all services are satisfied.',
+      patientName: 'Puja Chatterjee'
+    },
+    {
+      rating: 5,
+      review: 'Very affordable prices providing great services 👍🏻',
+      patientName: 'Shilpa Biswas (digitalportraitworld)'
     }
   ];
+
+  const visibleTestimonials = showAllTestimonials
+    ? testimonials
+    : testimonials.slice(0, 3);
 
   const processSteps = [
     {
@@ -411,7 +433,7 @@ function HomePage({ onBookingClick }) {
             </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {testimonials.map((testimonial, index) => (
+              {visibleTestimonials.map((testimonial, index) => (
                 <TestimonialCard
                   key={index}
                   rating={testimonial.rating}
@@ -426,9 +448,11 @@ function HomePage({ onBookingClick }) {
               <Button
                 size="lg"
                 variant="outline"
+                onClick={() => setShowAllTestimonials((current) => !current)}
+                aria-expanded={showAllTestimonials}
                 className="border-2 border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-200 active:scale-[0.98]"
               >
-                View more reviews
+                {showAllTestimonials ? 'Show fewer reviews' : 'View more reviews'}
               </Button>
             </div>
           </div>
