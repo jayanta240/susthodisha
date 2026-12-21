@@ -27,35 +27,99 @@ const initiatives = [
     number: '01',
     icon: HeartPulse,
     eyebrow: 'Community health',
-    title: 'Community Health Camp',
-    date: '22 June',
+    title: 'Community Health Camp – Reaching 200+ People with Essential Healthcare',
+    date: '22nd June',
     location: 'Local community',
-    description:
-      'Susthodisha, an initiative by Behala Sumangala, organised a free community health camp to bring essential healthcare services closer to local residents. Approximately 200 people participated in the camp.',
-    highlights: [
-      'ECG examinations and blood tests',
-      'Free general health check-ups',
-      'Eye examinations and other basic healthcare services',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'On 22nd June, Susthodisha, an initiative by Behala Sumangala, organised a free community health camp, bringing essential healthcare services closer to local residents. The camp witnessed enthusiastic participation from approximately 200 people.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The initiative offered a range of essential healthcare services, including:',
+      },
+      {
+        type: 'list',
+        items: [
+          'ECG examinations',
+          'Blood tests',
+          'Free general health check-ups',
+          'Eye examinations',
+          'Other basic healthcare services',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: "The encouraging participation reflected the community's need for accessible and affordable healthcare facilities.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Through this initiative, our aim was to promote health awareness, encourage early health screening and make essential medical services available to people who may otherwise face difficulties accessing them.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The successful completion of this camp strengthened our commitment to community healthcare and reinforced our belief that preventive healthcare should be accessible to everyone.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Together, we can reach more people, create greater awareness and build healthier communities.',
+      },
+      {
+        type: 'credit',
+        text: 'Organised by Susthodisha – A Health Initiative by Behalasumangala',
+      },
     ],
-    closing:
-      'The initiative encouraged health awareness and early screening, while helping make essential medical services more accessible to people who may otherwise face barriers to care.',
   },
   {
     number: '02',
     icon: Eye,
     eyebrow: 'Accessible eye care',
-    title: 'Free Eye Check-up Camp',
-    date: '10 December 2023',
+    title: 'Free Eye Check-up Camp – Bringing Better Vision to the Community',
+    date: '10th December 2023',
     location: 'Susthodisha Community Health Centre',
-    description:
-      'Behala Sumangala organised a free eye check-up camp under the Susthodisha initiative, giving community members access to eye examinations and medical guidance.',
-    highlights: [
-      '527 patients attended the camp and received eye examinations.',
-      '262 patients were identified to receive free prescription eyeglasses.',
-      '72 patients were recommended for cataract surgery, with arrangements planned for completely free treatment.',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'In an effort to make essential eye care accessible to underserved communities, Behala Sumangala organised a free eye check-up camp at its Community Health Centre under the Susthodisha initiative on 10th December 2023.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The camp received an overwhelming response, with approximately 527 patients participating and receiving eye examinations and medical guidance.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The screening initiative identified individuals requiring further vision support and treatment:',
+      },
+      {
+        type: 'list',
+        items: [
+          '527 patients attended the free eye check-up camp.',
+          '262 patients were identified to receive free prescription eyeglasses.',
+          '72 patients were recommended for cataract surgery, with arrangements planned for completely free treatment.',
+        ],
+      },
+      {
+        type: 'paragraph',
+        text: 'This initiative was an important step towards reducing barriers to eye care and helping individuals access the treatment and vision support they need.',
+      },
+      {
+        type: 'paragraph',
+        text: 'We extend our heartfelt gratitude to all our donors, volunteers, medical professionals and partners whose valuable contributions made this initiative possible.',
+      },
+      {
+        type: 'paragraph',
+        text: 'At Susthodisha, we believe that access to better vision should not be limited by financial circumstances. We remain committed to bringing affordable and accessible eye care closer to the communities that need it most.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Together, we can make better vision and healthier communities a reality.',
+      },
+      {
+        type: 'credit',
+        text: 'An initiative by Susthodisha – Behala Sumangala.',
+      },
     ],
-    closing:
-      'The camp helped identify people who needed further vision support and treatment, taking an important step towards reducing barriers to eye care.',
   },
   {
     number: '03',
@@ -63,33 +127,83 @@ const initiatives = [
     eyebrow: 'Education & care',
     title: 'Spreading Smiles Through Education & Community Care',
     date: 'Community support programme',
-    location: 'Rakhal Chandra Sevashram, near the Sundarbans',
-    description:
-      'As part of its commitment to the wellbeing of underprivileged children, Behala Sumangala organised a day of interaction and support at Rakhal Chandra Sevashram.',
-    highlights: [
-      'Food packets distributed among the children.',
-      'Educational kits provided with pencils, erasers, notebooks and other essential learning materials.',
-      'Time spent with children to encourage learning, connection and a sense of belonging.',
+    location: 'Rakhal Chandra Sevashram, Near Sundarbans',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'As part of its ongoing commitment to community development and the wellbeing of underprivileged children, Behala Sumangala organised a special day of interaction and support at Rakhal Chandra Sevashram, near the Sundarbans.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The initiative brought our team together with the children for a day filled with smiles, excitement and meaningful interactions.',
+      },
+      {
+        type: 'paragraph',
+        text: 'During the programme, food packets and educational kits containing essential stationery items such as pencils, erasers, notebooks and other learning materials were distributed among the children.',
+      },
+      {
+        type: 'paragraph',
+        text: "The children's enthusiasm and happiness made the day truly memorable for our team. Beyond distributing essential supplies, the initiative was an opportunity to spend quality time with the children, encourage their learning journey and create moments of joy and belonging.",
+      },
+      {
+        type: 'paragraph',
+        text: 'We sincerely thank our donors for their generous contributions and continued support in making such initiatives possible.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Their encouragement strengthens our commitment to reaching more children and communities through education, care and meaningful social development programmes.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Together, we can create opportunities, nurture young minds and build a brighter future for every child.',
+      },
+      {
+        type: 'credit',
+        text: 'An initiative by Behala Sumangala.',
+      },
     ],
-    closing:
-      'The programme brought moments of joy while supporting children’s learning journeys. We are grateful to the donors whose generosity helped make this initiative possible.',
   },
   {
     number: '04',
     icon: Ribbon,
     eyebrow: 'Dignity & recovery',
-    title: 'Supporting Breast Cancer Survivors',
+    title: 'Supporting Breast Cancer Survivors – A Gesture of Care, Dignity & Confidence',
     date: 'Community support initiative',
     location: 'Saroj Gupta Cancer Centre & Research Institute, Kolkata',
-    description:
-      'Behala Sumangala organised a free distribution initiative for breast cancer survivors, providing breast prostheses (knockers) to women who have undergone breast surgery.',
-    highlights: [
-      'Free breast prostheses provided to breast cancer survivors.',
-      'Support focused on comfort, confidence and dignity during recovery.',
-      'An expression of solidarity and encouragement beyond medical treatment.',
+    content: [
+      {
+        type: 'paragraph',
+        text: 'As part of our commitment to compassionate healthcare and community wellbeing, Behala Sumangala organised a free distribution initiative for breast cancer survivors at Saroj Gupta Cancer Centre & Research Institute.',
+      },
+      {
+        type: 'paragraph',
+        text: 'The initiative focused on providing free breast prostheses (knockers) to breast cancer survivors, helping women who have undergone breast surgery access additional physical and emotional support during their recovery journey.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Beyond the distribution of these essential support products, the initiative was a meaningful expression of solidarity, dignity and encouragement for women who have faced the challenges of breast cancer.',
+      },
+      {
+        type: 'paragraph',
+        text: 'We believe that recovery extends beyond medical treatment. Access to appropriate post-treatment support, self-confidence and emotional wellbeing are equally important aspects of a survivor\'s journey.',
+      },
+      {
+        type: 'paragraph',
+        text: 'We sincerely thank everyone who contributed their time, resources and support to make this initiative possible.',
+      },
+      {
+        type: 'paragraph',
+        text: 'At Behala Sumangala and Susthodisha, we remain committed to supporting individuals with compassion, respect and dignity, and to creating a community where no one feels alone in their healthcare journey.',
+      },
+      {
+        type: 'paragraph',
+        text: 'Because every survivor deserves care, confidence and the opportunity to embrace life with dignity.',
+      },
+      {
+        type: 'credit',
+        text: 'An initiative by Behala Sumangala, reflecting our commitment to inclusive healthcare and community support.',
+      },
     ],
-    closing:
-      'We believe recovery extends beyond treatment. Appropriate post-treatment support and emotional wellbeing matter too. Every survivor deserves care, confidence and the opportunity to live with dignity.',
   },
 ];
 
@@ -223,18 +337,35 @@ export default function CommunityOutreachPage() {
                       </div>
 
                       <div className="p-7 md:p-9">
-                        <p className="leading-7 text-slate-600">{initiative.description}</p>
-                        <ul className="mt-6 space-y-3">
-                          {initiative.highlights.map((highlight) => (
-                            <li key={highlight} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
-                              <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-500" />
-                              <span>{highlight}</span>
-                            </li>
-                          ))}
-                        </ul>
-                        <p className="mt-6 border-t border-slate-100 pt-5 text-sm leading-7 text-slate-600">
-                          {initiative.closing}
-                        </p>
+                        <div className="space-y-5 text-base leading-7 text-slate-600">
+                          {initiative.content.map((item, contentIndex) => {
+                            if (item.type === 'list') {
+                              return (
+                                <ul key={contentIndex} className="space-y-3">
+                                  {item.items.map((entry) => (
+                                    <li key={entry} className="flex items-start gap-3 text-sm leading-6 text-slate-700">
+                                      <CheckCircle2 className="mt-1 h-4 w-4 shrink-0 text-emerald-500" />
+                                      <span>{entry}</span>
+                                    </li>
+                                  ))}
+                                </ul>
+                              );
+                            }
+
+                            if (item.type === 'credit') {
+                              return (
+                                <p
+                                  key={contentIndex}
+                                  className="border-t border-slate-100 pt-5 text-sm font-semibold leading-6 text-slate-700"
+                                >
+                                  {item.text}
+                                </p>
+                              );
+                            }
+
+                            return <p key={contentIndex}>{item.text}</p>;
+                          })}
+                        </div>
                       </div>
                     </div>
                   </article>
