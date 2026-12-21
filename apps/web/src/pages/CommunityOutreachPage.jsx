@@ -137,7 +137,7 @@ export default function CommunityOutreachPage() {
                   </Link>
                 </Button>
                 <Button asChild variant="outline">
-                  <Link to="/contact">Get in touch</Link>
+                  <Link to="/#contact">Get in touch</Link>
                 </Button>
               </div>
             </div>
@@ -297,7 +297,7 @@ export default function CommunityOutreachPage() {
               </p>
             </div>
             <Button asChild className="w-fit bg-primary text-white hover:bg-primary/90">
-              <Link to="/contact">Connect with us <ArrowRight className="ml-2 h-4 w-4" /></Link>
+              <Link to="/#contact">Connect with us <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
         </section>
