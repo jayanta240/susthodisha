@@ -14,6 +14,7 @@ import GalleryPage from './pages/GalleryPage.jsx';
 import BlogsPage from './pages/BlogsPage.jsx';
 import BookingModal from './components/BookingModal.jsx';
 import FloatingWhatsAppButton from './components/FloatingWhatsAppButton.jsx';
+import FloatingWebsiteChatbot from './components/FloatingWebsiteChatbot.jsx';
 import ScrollToTopButton from './components/ScrollToTopButton.jsx';
 
 function App() {
@@ -45,6 +46,7 @@ function App() {
         </main>
         <Footer />
         <BookingModal isOpen={isBookingModalOpen} onClose={handleCloseBookingModal} />
+        <FloatingWebsiteChatbot onBookingClick={handleOpenBookingModal} />
         <FloatingWhatsAppButton />
         <ScrollToTopButton />
         <Toaster />
