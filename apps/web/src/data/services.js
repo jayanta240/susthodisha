@@ -15,7 +15,7 @@ export const services = [
     title: 'Diagnostic Tests',
     icon: Microscope,
     summary: 'Save 40% on all pathology and imaging tests, with free home sample collection and report delivery.',
-    overview: 'Get 40% savings on all pathology and imaging tests through Susthodisha. Free home sample collection and report delivery are included for convenient access to diagnostic services.'
+    overview: 'Get 40% savings on all pathology and imaging tests through Susthodisha. Free home sample collection and report delivery are included for convenient access to diagnostic services.',
     offerings: [
       '40% discount on all pathology and imaging tests',
       'Free home sample collection',
