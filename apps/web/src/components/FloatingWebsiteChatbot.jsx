@@ -245,7 +245,7 @@ function FloatingWebsiteChatbot({ onBookingClick }) {
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? 'Close Susthodisha assistant' : 'Open Susthodisha assistant'}
         aria-expanded={isOpen}
-        className="fixed bottom-6 right-24 z-[61] flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl transition hover:scale-105 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 sm:bottom-6 sm:right-24"
+        className="fixed bottom-6 right-6 z-[61] flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-xl transition hover:scale-105 hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 sm:bottom-6 sm:right-6"
       >
         {isOpen ? <X className="h-6 w-6" /> : <MessageCircle className="h-6 w-6" />}
       </button>
