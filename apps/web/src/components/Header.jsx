@@ -54,7 +54,7 @@ function Header({ onBookingClick }) {
         <div className="flex h-16 min-w-0 items-center justify-between gap-4 sm:h-[4.5rem] lg:h-20">
           <Link to="/" className="flex shrink-0 items-center group">
             <img
-              src="/susthodisha-health-initiative-logo.webp"
+              src="/susthodisha-logo.png"
               alt="Susthodisha logo"
               className="h-auto w-[150px] max-h-12 object-contain transition-transform duration-300 group-hover:scale-105 sm:w-[175px] sm:max-h-14 lg:w-[205px] lg:max-h-16"
             />
@@ -103,7 +103,7 @@ function Header({ onBookingClick }) {
             <SheetContent side="right" className="w-[280px]">
               <div className="flex flex-col gap-6 mt-8">
                 <img
-                  src="/susthodisha-health-initiative-logo.webp"
+                  src="/susthodisha-logo.png"
                   alt="Susthodisha logo"
                   className="mb-4 h-auto w-[190px] max-h-20 object-contain"
                 />
