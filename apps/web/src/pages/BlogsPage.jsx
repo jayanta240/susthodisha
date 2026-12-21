@@ -14,10 +14,10 @@ export default function BlogsPage() {
       <div className="pt-16 sm:pt-[4.5rem] lg:pt-20">
         <section className="bg-gradient-to-br from-rose-50 via-white to-sky-50 py-14 md:py-20">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Stories, initiatives & impact</p>
-            <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 md:text-6xl">Stories from our community</h1>
-            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">Explore the work, care and community initiatives led by Susthodisha and Behala Sumangala. Each story reflects our commitment to accessible healthcare, dignity and stronger communities.</p>
-            <div className="mt-8 flex items-center gap-3 text-sm font-medium text-slate-600"><BookOpen className="h-5 w-5 text-primary" /> {blogs.length} stories</div>
+            <p className="text-sm font-semibold uppercase tracking-[0.16em] text-primary">Health information & guidance</p>
+            <h1 className="mt-3 text-4xl font-bold tracking-tight text-slate-900 md:text-6xl">Health articles for our community</h1>
+            <p className="mt-5 max-w-3xl text-lg leading-relaxed text-slate-600">Explore practical health information prepared for our community, covering eye care, physiotherapy, preventive health screening and home nursing. Read each complete article to understand the topic and learn how to contact Susthodisha.</p>
+            <div className="mt-8 flex items-center gap-3 text-sm font-medium text-slate-600"><BookOpen className="h-5 w-5 text-primary" /> {blogs.length} articles</div>
           </div>
         </section>
         <section className="py-14 md:py-20">
@@ -35,7 +35,7 @@ export default function BlogsPage() {
                   </div>
                   <h2 className="mt-5 text-2xl font-bold leading-snug text-slate-900">{blog.title}</h2>
                   <p className="mt-4 flex-1 leading-relaxed text-slate-600">{blog.excerpt}</p>
-                  <Link to={`/blogs/${blog.slug}`} className="mt-7 inline-flex w-fit items-center gap-2 font-semibold text-primary transition hover:gap-3">Read full story <ArrowRight className="h-4 w-4" /></Link>
+                  <Link to={`/blogs/${blog.slug}`} className="mt-7 inline-flex w-fit items-center gap-2 font-semibold text-primary transition hover:gap-3">Read full article <ArrowRight className="h-4 w-4" /></Link>
                 </div>
               </article>
             ))}
