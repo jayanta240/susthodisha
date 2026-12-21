@@ -130,7 +130,7 @@ function HomePage({ onBookingClick }) {
 
   const [showAllTestimonials, setShowAllTestimonials] = useState(false);
 
-  // Patient feedback transcribed from the Google review screenshots supplied by the clinic.
+  // Authentic Google reviews supplied by the clinic.
   const testimonials = [
     {
       rating: 5,
