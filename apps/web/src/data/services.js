@@ -14,14 +14,14 @@ export const services = [
     slug: 'diagnostic-tests',
     title: 'Diagnostic Tests',
     icon: Microscope,
-    summary: 'Diagnostic support to help patients and clinicians understand health concerns and plan appropriate care.',
-    overview: 'Diagnostic tests provide useful information about a person’s health and help clinicians decide what care may be needed. The appropriate test depends on the patient’s symptoms and the clinician’s assessment.',
+    summary: 'Save 40% on all pathology and imaging tests, with free home sample collection and report delivery.'
+    overview: 'Get 40% savings on all pathology and imaging tests through Susthodisha. Free home sample collection and report delivery are included for convenient access to diagnostic services.'
     offerings: [
-      'Guidance on which diagnostic test may be appropriate',
-      'Information about preparation before a test, when required',
-      'Help understanding the next steps after the test'
+      '40% discount on all pathology and imaging tests',
+      'Free home sample collection',
+      'Free report delivery'
     ],
-    note: 'Please contact Susthodisha to confirm the specific tests available, preparation instructions, timings and charges.'
+    note: 'Please contact Susthodisha to confirm test availability, home collection coverage, preparation instructions and appointment timings.'
   },
   {
     slug: 'complete-eye-care',
