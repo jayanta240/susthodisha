@@ -11,6 +11,7 @@ import AboutPage from './pages/AboutPage.jsx';
 import CommunityOutreachPage from './pages/CommunityOutreachPage.jsx';
 import GalleryPage from './pages/GalleryPage.jsx';
 import BlogsPage from './pages/BlogsPage.jsx';
+import BlogDetailPage from './pages/BlogDetailPage.jsx';
 import PrivacyPolicyPage from './pages/PrivacyPolicyPage.jsx';
 import BookingModal from './components/BookingModal.jsx';
 import FloatingWebsiteChatbot from './components/FloatingWebsiteChatbot.jsx';
@@ -41,6 +42,7 @@ function App() {
             <Route path="/community-outreach" element={<CommunityOutreachPage />} />
             <Route path="/gallery" element={<GalleryPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
+            <Route path="/blogs/:slug" element={<BlogDetailPage />} />
             <Route path="/privacy-policy" element={<PrivacyPolicyPage />} />
           </Routes>
         </main>
