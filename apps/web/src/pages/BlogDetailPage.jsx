@@ -1,6 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet';
-import { ArrowLeft, CalendarDays, MapPin, Phone } from 'lucide-react';
+import { ArrowLeft, MapPin, Phone } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { blogs } from '@/data/blogs';
 
