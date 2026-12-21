@@ -53,7 +53,7 @@ function ServicesPage({ onBookingClick }) {
                     </div>
                     <h2 className="min-h-[3.5rem] text-xl font-semibold leading-snug text-slate-900">{service.title}</h2>
                     <p className="mt-3 flex-1 text-sm leading-relaxed text-slate-600">{service.intro[0]}</p>
-                    <Link to={\`/services/\${service.slug}\`} className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-primary transition-all hover:gap-3">
+                    <Link to={`/services/${service.slug}`} className="mt-auto inline-flex items-center gap-2 pt-5 text-sm font-semibold text-primary transition-all hover:gap-3">
                       Learn more <ArrowRight className="h-4 w-4" />
                     </Link>
                   </motion.article>

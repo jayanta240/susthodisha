@@ -29,7 +29,7 @@ function ServiceDetailPage({ onBookingClick }) {
       <Helmet>
         <title>{service.seoTitle}</title>
         <meta name="description" content={service.metaDescription} />
-        <link rel="canonical" href={\`https://susthodisha.com/services/\${service.slug}\`} />
+        <link rel="canonical" href={`https://susthodisha.com/services/${service.slug}`} />
         <meta property="og:title" content={service.seoTitle} />
         <meta property="og:description" content={service.metaDescription} />
         <meta property="og:type" content="website" />
