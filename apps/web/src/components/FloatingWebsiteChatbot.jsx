@@ -12,7 +12,7 @@ const QUICK_QUESTIONS = [
 
 const CONTACT = {
   phones: ['+91 82749 31260', '+91 98315 48260'],
-  email: 'admin@sumangala.com',
+  email: 'admin@susthodisha.com',
   address: '143, Diamond Harbour Road, Sivaji Colony, Kolkata - 700063. Near Porawasothatola Signal, Phulmoti Nibas Ground Floor.',
   whatsapp: 'https://chat.whatsapp.com/CzN6OqYfasGIypazZCBq6c?s=cl&p=a&iam=2'
 };
