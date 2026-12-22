@@ -157,11 +157,9 @@ function BookingModal({ isOpen, onClose }) {
                 <SelectValue placeholder="Select a service" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="consultation">General consultation</SelectItem>
-                <SelectItem value="eye-care">Eye care checkup</SelectItem>
-                <SelectItem value="diagnostics">Eye diagnostics</SelectItem>
-                <SelectItem value="eyeglasses">Eyeglasses consultation</SelectItem>
-                <SelectItem value="cataract">Cataract surgery</SelectItem>
+                {services.map((service) => (
+                  <SelectItem key={service.slug} value={service.slug}>{service.title}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
