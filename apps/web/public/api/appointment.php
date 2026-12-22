@@ -95,8 +95,9 @@ function sendSmtpMail(array $config, string $replyTo, string $subject, string $b
             'Content-Type: text/plain; charset=UTF-8',
             'Content-Transfer-Encoding: 8bit'
         ];
-        $message = implode("\r\n", $headers) . "\r\n\r\n" . str_replace(["\r\n", "\r"], "\n", $body);
-        $message = str_replace("\n", "\r\n", $message);
+        $normalizedBody = str_replace(["\r\n", "\r"], "\n", $body);
+        $normalizedBody = str_replace("\n", "\r\n", $normalizedBody);
+        $message = implode("\r\n", $headers) . "\r\n\r\n" . $normalizedBody;
         $message = preg_replace('/(^|\r\n)\./', '$1..', $message);
 
         if (fwrite($socket, $message . "\r\n.\r\n") === false) {
