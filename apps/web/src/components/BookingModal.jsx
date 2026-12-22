@@ -22,39 +22,38 @@ function BookingModal({ isOpen, onClose }) {
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!formData.name || !formData.email || !formData.phone || !formData.date || !formData.service) {
+
+    if (!formData.name.trim() || !formData.email.trim() || !formData.phone.trim() || !formData.date || !formData.service) {
       toast.error('Please fill in all required fields');
       return;
     }
 
     setIsSubmitting(true);
-
-    setTimeout(() => {
-      const bookings = JSON.parse(localStorage.getItem('eyeClinicBookings') || '[]');
-      const newBooking = {
-        ...formData,
-        id: Date.now(),
-        timestamp: new Date().toISOString()
-      };
-      bookings.push(newBooking);
-      localStorage.setItem('eyeClinicBookings', JSON.stringify(bookings));
-
-      toast.success('Appointment booked successfully');
-      setFormData({
-        name: '',
-        email: '',
-        phone: '',
-        date: '',
-        time: '',
-        service: '',
-        notes: ''
+    try {
+      const response = await fetch('/api/appointment.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          ...formData,
+          website: e.currentTarget.elements.website?.value || ''
+        })
       });
-      setIsSubmitting(false);
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok || !result?.success) {
+        throw new Error(result?.message || 'We could not send your request. Please try again.');
+      }
+
+      toast.success(result.message || 'Your appointment request has been sent. Our team will contact you shortly.');
+      setFormData({ name: '', email: '', phone: '', date: '', time: '', service: '', notes: '' });
       onClose();
-    }, 1000);
+    } catch (error) {
+      toast.error(error.message || 'Unable to submit your appointment request. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -69,6 +68,7 @@ function BookingModal({ isOpen, onClose }) {
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="space-y-6 mt-4">
+          <input type="text" name="website" tabIndex="-1" autoComplete="off" aria-hidden="true" className="hidden" />
           <div className="space-y-2">
             <Label htmlFor="name" className="text-sm font-medium">
               Full name *
