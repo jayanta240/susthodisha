@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+date_default_timezone_set('Asia/Kolkata');
+
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
@@ -18,6 +20,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
 $contentType = strtolower($_SERVER['CONTENT_TYPE'] ?? '');
 if (strpos($contentType, 'application/json') === false) {
     respond(415, ['success' => false, 'message' => 'Unsupported request format.']);
+}
+
+if ((int)($_SERVER['CONTENT_LENGTH'] ?? 0) > 12000) {
+    respond(413, ['success' => false, 'message' => 'The submitted form is too large.']);
 }
 
 $raw = file_get_contents('php://input');
