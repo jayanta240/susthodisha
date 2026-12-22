@@ -12,6 +12,103 @@ function respond(int $status, array $payload): void {
     exit;
 }
 
+function smtpRead($socket): string {
+    $response = '';
+    while (($line = fgets($socket, 515)) !== false) {
+        $response .= $line;
+        if (strlen($line) < 4 || $line[3] === ' ') {
+            return $response;
+        }
+    }
+    throw new RuntimeException('SMTP server closed the connection unexpectedly.');
+}
+
+function smtpExpect($socket, array $expectedCodes): string {
+    $response = smtpRead($socket);
+    $code = (int)substr($response, 0, 3);
+    if (!in_array($code, $expectedCodes, true)) {
+        throw new RuntimeException('SMTP server returned ' . $code . ': ' . trim($response));
+    }
+    return $response;
+}
+
+function smtpCommand($socket, string $command, array $expectedCodes): string {
+    if (fwrite($socket, $command . "\r\n") === false) {
+        throw new RuntimeException('Could not write to the SMTP server.');
+    }
+    return smtpExpect($socket, $expectedCodes);
+}
+
+function sendSmtpMail(array $config, string $replyTo, string $subject, string $body): void {
+    $host = (string)$config['host'];
+    $port = (int)$config['port'];
+    $encryption = strtolower((string)$config['encryption']);
+    $username = (string)$config['username'];
+    $password = (string)$config['password'];
+    $from = (string)$config['from_email'];
+    $fromName = (string)($config['from_name'] ?? 'Susthodisha Website');
+    $to = (string)$config['to_email'];
+
+    $transport = $encryption === 'ssl' ? 'ssl://' : '';
+    $socket = @stream_socket_client(
+        $transport . $host . ':' . $port,
+        $errorNumber,
+        $errorMessage,
+        20,
+        STREAM_CLIENT_CONNECT
+    );
+    if (!$socket) {
+        throw new RuntimeException('SMTP connection failed: ' . $errorMessage . ' (' . $errorNumber . ')');
+    }
+
+    stream_set_timeout($socket, 20);
+    try {
+        smtpExpect($socket, [220]);
+        $serverName = preg_replace('/[^a-zA-Z0-9.-]/', '', (string)($_SERVER['HTTP_HOST'] ?? 'susthodisha.com'));
+        smtpCommand($socket, 'EHLO ' . ($serverName ?: 'susthodisha.com'), [250]);
+
+        if ($encryption === 'tls') {
+            smtpCommand($socket, 'STARTTLS', [220]);
+            if (!stream_socket_enable_crypto($socket, true, STREAM_CRYPTO_METHOD_TLS_CLIENT)) {
+                throw new RuntimeException('Could not establish SMTP TLS encryption.');
+            }
+            smtpCommand($socket, 'EHLO ' . ($serverName ?: 'susthodisha.com'), [250]);
+        }
+
+        smtpCommand($socket, 'AUTH LOGIN', [334]);
+        smtpCommand($socket, base64_encode($username), [334]);
+        smtpCommand($socket, base64_encode($password), [235]);
+        smtpCommand($socket, 'MAIL FROM:<' . $from . '>', [250]);
+        smtpCommand($socket, 'RCPT TO:<' . $to . '>', [250, 251]);
+        smtpCommand($socket, 'DATA', [354]);
+
+        $encodedSubject = '=?UTF-8?B?' . base64_encode($subject) . '?=';
+        $messageIdDomain = substr(strrchr($from, '@') ?: '@susthodisha.com', 1);
+        $headers = [
+            'Date: ' . date(DATE_RFC2822),
+            'From: ' . $fromName . ' <' . $from . '>',
+            'To: <' . $to . '>',
+            'Reply-To: ' . $replyTo,
+            'Subject: ' . $encodedSubject,
+            'Message-ID: <' . bin2hex(random_bytes(12)) . '@' . $messageIdDomain . '>',
+            'MIME-Version: 1.0',
+            'Content-Type: text/plain; charset=UTF-8',
+            'Content-Transfer-Encoding: 8bit'
+        ];
+        $message = implode("\r\n", $headers) . "\r\n\r\n" . str_replace(["\r\n", "\r"], "\n", $body);
+        $message = str_replace("\n", "\r\n", $message);
+        $message = preg_replace('/(^|\r\n)\./', '$1..', $message);
+
+        if (fwrite($socket, $message . "\r\n.\r\n") === false) {
+            throw new RuntimeException('Could not submit the email message.');
+        }
+        smtpExpect($socket, [250]);
+        smtpCommand($socket, 'QUIT', [221]);
+    } finally {
+        fclose($socket);
+    }
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     header('Allow: POST');
     respond(405, ['success' => false, 'message' => 'Method not allowed.']);
@@ -75,7 +172,33 @@ if (mb_strlen($notes) > 2000) {
     respond(422, ['success' => false, 'message' => 'Please keep additional notes under 2,000 characters.']);
 }
 
-// Prevent header injection; customer-provided data is included only in the message body.
+$configPath = __DIR__ . '/mail-config.php';
+if (!is_file($configPath)) {
+    error_log('Susthodisha appointment SMTP is not configured: api/mail-config.php is missing.');
+    respond(503, ['success' => false, 'message' => 'Appointment email is not configured yet. Please call the clinic directly.']);
+}
+
+$config = require $configPath;
+$requiredConfig = ['host', 'port', 'encryption', 'username', 'password', 'from_email', 'to_email'];
+if (!is_array($config)) {
+    respond(503, ['success' => false, 'message' => 'Appointment email is not configured correctly. Please call the clinic directly.']);
+}
+foreach ($requiredConfig as $key) {
+    if (!isset($config[$key]) || trim((string)$config[$key]) === '') {
+        error_log('Susthodisha appointment SMTP configuration is missing: ' . $key);
+        respond(503, ['success' => false, 'message' => 'Appointment email is not configured correctly. Please call the clinic directly.']);
+    }
+}
+
+if (!filter_var((string)$config['username'], FILTER_VALIDATE_EMAIL) ||
+    !filter_var((string)$config['from_email'], FILTER_VALIDATE_EMAIL) ||
+    !filter_var((string)$config['to_email'], FILTER_VALIDATE_EMAIL) ||
+    !filter_var($email, FILTER_VALIDATE_EMAIL) ||
+    !in_array(strtolower((string)$config['encryption']), ['ssl', 'tls'], true)) {
+    error_log('Susthodisha appointment SMTP configuration contains an invalid email or encryption setting.');
+    respond(503, ['success' => false, 'message' => 'Appointment email is not configured correctly. Please call the clinic directly.']);
+}
+
 $subject = 'New appointment request - Susthodisha';
 $body = "A new appointment request has been submitted on the Susthodisha website.\n\n"
     . "Patient name: {$name}\n"
@@ -85,26 +208,13 @@ $body = "A new appointment request has been submitted on the Susthodisha website
     . "Preferred time: " . ($time !== '' ? $time : 'Not specified') . "\n"
     . "Service: {$services[$service]}\n"
     . "Additional notes: " . ($notes !== '' ? $notes : 'None') . "\n\n"
-    . "Submitted at: " . date('Y-m-d H:i:s') . " (server time)\n";
+    . "Submitted at: " . date('Y-m-d H:i:s') . " (Asia/Kolkata)\n";
 
-$from = 'admin@susthodisha.com';
-$headers = [
-    'From' => 'Susthodisha Website <' . $from . '>',
-    'Reply-To' => $email,
-    'MIME-Version' => '1.0',
-    'Content-Type' => 'text/plain; charset=UTF-8',
-    'X-Mailer' => 'PHP/' . phpversion()
-];
-
-$headerLines = [];
-foreach ($headers as $key => $value) {
-    $headerLines[] = $key . ': ' . $value;
-}
-
-$sent = @mail('admin@susthodisha.com', $subject, $body, implode("\r\n", $headerLines));
-if (!$sent) {
-    error_log('Susthodisha appointment email could not be handed to the mail transport.');
+try {
+    sendSmtpMail($config, $email, $subject, $body);
+} catch (Throwable $error) {
+    error_log('Susthodisha appointment SMTP delivery failed: ' . $error->getMessage());
     respond(503, ['success' => false, 'message' => 'We could not send your appointment request right now. Please call the clinic directly.']);
 }
 
-respond(200, ['success' => true, 'message' => 'Your appointment request has been sent. Our team will contact you shortly.']);
+respond(200, ['success' => true, 'message' => 'Your appointment request has been emailed to our team. We will contact you shortly.']);
