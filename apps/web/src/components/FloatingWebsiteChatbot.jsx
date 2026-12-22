@@ -1,6 +1,6 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Bot, X, Send, MessageCircle, CalendarDays, ArrowUpRight, Sparkles, ChevronDown } from 'lucide-react';
+import { Bot, X, Send, MessageCircle, CalendarDays, ArrowUpRight, Sparkles } from 'lucide-react';
 import { services } from '@/data/services.js';
 import { blogs } from '@/data/blogs.js';
 
@@ -335,12 +335,11 @@ function FloatingWebsiteChatbot({ onBookingClick }) {
   const [messages, setMessages] = useState([
     { id: 1, role: 'assistant', title: 'Welcome to Susthodisha', text: 'I can help you find information across our website, including healthcare services, doctors and specialities, community outreach, gallery, blogs, appointments and contact details.' }
   ]);
-  const [isTyping, setIsTyping] = useState(false);
   const scrollRef = useRef(null);
 
   const sendMessage = (value = input) => {
     const question = value.trim();
-    if (!question || isTyping) return;
+    if (!question) return;
     const answer = getAnswer(question);
     setMessages((current) => [
       ...current,
@@ -394,7 +393,7 @@ function FloatingWebsiteChatbot({ onBookingClick }) {
 
           <form onSubmit={(event) => { event.preventDefault(); sendMessage(); }} className="flex items-center gap-2 border-t border-slate-200 bg-white p-3">
             <input value={input} onChange={(event) => setInput(event.target.value)} placeholder="Ask anything about Susthodisha..." aria-label="Type your question" className="h-11 min-w-0 flex-1 rounded-full border border-slate-200 bg-slate-50 px-4 text-sm text-slate-800 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/10" />
-            <button type="submit" disabled={!input.trim() || isTyping} aria-label="Send message" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"><Send className="h-4 w-4" /></button>
+            <button type="submit" disabled={!input.trim()} aria-label="Send message" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary text-white transition hover:bg-primary/90 disabled:cursor-not-allowed disabled:opacity-40"><Send className="h-4 w-4" /></button>
           </form>
           <p className="bg-white px-4 pb-2 text-center text-[10px] text-slate-400">For medical advice or emergencies, contact a qualified professional.</p>
         </section>
