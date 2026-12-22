@@ -313,7 +313,7 @@ function HomePage({ onBookingClick }) {
                   key={index}
                   icon={service.icon}
                   title={service.title}
-                  description={service.summary}
+                  description={service.intro?.[0] || service.summary || 'Explore this healthcare service and contact Susthodisha for details about availability.'}
                   href={`/services/${service.slug}`}
                   delay={index * 0.06}
                 />
