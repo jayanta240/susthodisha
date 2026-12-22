@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -157,7 +156,13 @@ function BookingModal({ isOpen, onClose }) {
               <SelectTrigger className="transition-all duration-200 focus:ring-primary">
                 <SelectValue placeholder="Select a service" />
               </SelectTrigger>
-              <SelectContent>
+              <SelectContent
+                side="bottom"
+                align="start"
+                avoidCollisions={false}
+                className="max-h-[10rem]"
+                viewportClassName="max-h-[9rem] overflow-y-auto"
+              >
                 {services.map((service) => (
                   <SelectItem key={service.slug} value={service.slug}>{service.title}</SelectItem>
                 ))}
