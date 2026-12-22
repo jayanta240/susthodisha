@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import { Calendar, Clock } from 'lucide-react';
+import { services } from '@/data/services.js';
 
 function BookingModal({ isOpen, onClose }) {
   const [formData, setFormData] = useState({
